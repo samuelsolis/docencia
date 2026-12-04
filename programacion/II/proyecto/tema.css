@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Tema de la actividad D'Hondt: el mismo de las sesiones 9 a 11. Sobrio, de aula: fondo blanco,
+   un acento verde oscuro y letra grande, porque se proyecta en el laboratorio.
+   ========================================================================== */
+
+:root {
+  --fondo: #ffffff;
+  --texto: #1c2024;
+  --suave: #474d56;
+  --linea: #1c2024;
+  --acento: #0b5d3b;
+  --tinte: #cde5d7;
+  --error: #a32020;
+  --aviso: #8a5a00;
+  --letra: "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+  --mono: "Liberation Mono", Consolas, Menlo, "DejaVu Sans Mono", monospace;
+  --margen: 60px 110px 60px;
+  --t: .4s;
+  --curva: cubic-bezier(.2, .7, .2, 1);
+}
+
+.titular { font-size: 58px; line-height: 1.15; font-weight: 700; }
+.mono { font-family: var(--mono); }
+
+/* portada */
+.portada { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+.portada h1 { font-size: 130px; font-weight: 700; line-height: 1.05; }
+.portada .regla { width: 180px; height: 6px; background: var(--acento); margin: 36px 0; }
+.portada p { font-size: 40px; line-height: 1.4; }
+.portada p + p { color: var(--suave); font-size: 32px; }
+.sello { position: absolute; right: 150px; top: 50%; translate: 0 -50%; height: 440px; width: auto; }
+
+/* código */
+.panel { border-left: 6px solid var(--acento); background: #eceef0; padding: 14px 26px; }
+pre.codigo { font-family: var(--mono); font-size: 34px; line-height: 1.42; }
+pre.codigo.con-foco .linea { opacity: .45; }
+pre.codigo.con-foco .linea.foco { background: var(--tinte); opacity: 1; }
+.c-com { color: var(--suave); }
+.c-pal { color: var(--acento); font-weight: 700; }
+
+/* piezas apiladas en el mismo sitio (no usar .pila: base le da height:100%) */
+.apila { display: grid; }
+.apila > * { grid-area: 1 / 1; }
+
+
+.ilustrativo { position: absolute; left: 110px; bottom: 26px; font-size: 22px; font-style: italic; color: var(--suave); }
+.fuera { opacity: 0 !important; pointer-events: none; }
+.fichero { font: 700 26px var(--mono); color: var(--acento); margin-bottom: 10px; }
+.explica { font-size: 34px; line-height: 1.3; margin-top: 26px; }
+
+/* ---- ficheros de texto --------------------------------------------------- */
+.txt { border: 2px solid #8f969f; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.14); }
+.barra-f { background: #2b3036; color: #e9ecef; font: 400 24px var(--mono); padding: 8px 16px; }
+.lineas { padding: 14px 0; font: 400 30px/1.5 var(--mono); }
+.lineas p { white-space: pre; }
+.lineas p { padding: 0 22px; transition: background .3s ease, opacity .3s ease; }
+.lineas.con-act p { opacity: .35; }
+.lineas.con-act p.act { opacity: 1; background: var(--tinte); }
+.lineas p.vacia { height: 1.5em; }
+.lineas .sigue { font-family: var(--letra); font-style: italic; color: var(--suave); font-size: 24px; }
+
+/* ---- escena 2: qué hace el programa -------------------------------------- */
+.flujo { position: absolute; left: 110px; top: 190px; width: 1700px; display: grid; grid-template-columns: 470px 120px 380px 120px 610px; align-items: center; }
+.flujo .txt { align-self: center; }
+.flujo .lineas { font-size: 24px; }
+.flujo .flecha { color: var(--acento); display: grid; place-items: center; transition: opacity var(--t) ease; }
+.prog { border: 4px solid var(--acento); background: var(--tinte); padding: 40px 20px; text-align: center; }
+.prog b { display: block; font-size: 40px; }
+.prog span { font-size: 28px; color: var(--suave); }
+.salidas { display: flex; flex-direction: column; gap: 40px; }
+.pie2 { position: absolute; left: 110px; top: 880px; width: 1700px; display: flex; gap: 60px; font-size: 32px; }
+.pie2 p { border-top: 6px solid var(--acento); padding-top: 14px; flex: 1; }
+.pie2 b { color: var(--acento); }
+
+/* ---- tablas D'Hondt ------------------------------------------------------- */
+table.dh { border-collapse: separate; border-spacing: 0; font-size: 40px; }
+table.dh th { font-size: 30px; font-weight: 700; color: var(--suave); padding: 10px 26px; border-bottom: 3px solid var(--linea); text-align: right; }
+table.dh th:first-child, table.dh td:first-child { text-align: left; }
+table.dh td { padding: 16px 26px; border-bottom: 1px solid #c3c7cc; text-align: right; font-family: var(--mono); position: relative; transition: background .3s ease, color .3s ease, opacity .3s ease; }
+table.dh td:first-child { font: 700 44px var(--letra); color: var(--acento); }
+table.dh td > * { transition: opacity .4s ease; }
+table.dh td.gana { background: var(--acento); color: #fff; font-weight: 700; }
+table.dh td.gana .ord { opacity: 1; }
+table.dh .ord { position: absolute; right: 4px; top: 2px; font: 700 20px var(--letra); opacity: 0; }
+table.dh td.max { background: var(--tinte); font-weight: 700; outline: 3px solid var(--acento); outline-offset: -3px; }
+table.dh td.esc { font-weight: 700; color: var(--acento); }
+table.dh td.apagado { opacity: .3; }
+table.dh .apila { justify-items: end; }
+.tabla3 { position: absolute; left: 110px; top: 220px; }
+.datos { position: absolute; right: 110px; top: 70px; font-size: 30px; color: var(--suave); }
+.datos b { color: var(--texto); font-family: var(--mono); }
+
+.formula { position: absolute; left: 110px; top: 180px; display: flex; align-items: center; gap: 24px; font-size: 38px; }
+.formula .frac { display: inline-flex; flex-direction: column; align-items: center; }
+.formula .frac span:first-child { border-bottom: 3px solid var(--linea); padding: 0 10px 6px; }
+.formula .frac span:last-child { padding: 6px 10px 0; }
+.tabla4 { position: absolute; left: 110px; top: 420px; }
+.reparto4 { position: absolute; left: 1150px; top: 400px; width: 660px; }
+.reparto4 .lineas { font-size: 28px; min-height: 290px; }
+
+/* ---- escenas de ficheros -------------------------------------------------- */
+.izq { position: absolute; left: 110px; top: 170px; width: 760px; }
+.der { position: absolute; left: 960px; top: 170px; width: 850px; }
+.anota { display: flex; flex-direction: column; gap: 26px; }
+.anota p { font-size: 34px; line-height: 1.3; }
+.anota p b { color: var(--acento); }
+.anota .mono { font-weight: 700; }
+.anota .cuenta { font: 400 30px/1.5 var(--mono); border-left: 6px solid var(--acento); background: #eceef0; padding: 12px 22px; }
+.anota .cuenta b { color: var(--acento); }
+.etq { display: grid; grid-template-columns: 170px 1fr; gap: 0 20px; font-size: 32px; }
+.etq span:nth-child(odd) { font: 700 30px var(--mono); color: var(--acento); }
+.etq span { padding: 6px 0; }
+
+/* ---- normas y hitos ------------------------------------------------------- */
+.normas { position: absolute; left: 110px; top: 175px; width: 1700px; list-style: none; margin: 0; padding: 0; }
+.normas li { display: grid; grid-template-columns: 70px 640px 1fr; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #8f969f; font-size: 32px; line-height: 1.3; }
+.normas li > b:first-child { font: 700 44px var(--mono); color: var(--acento); }
+.normas li strong { font-size: 38px; }
+.normas li span { color: var(--suave); }
+.pasos { position: absolute; left: 110px; top: 165px; width: 1700px; margin: 0; padding: 0; list-style: none; counter-reset: paso; columns: 2; column-gap: 60px; }
+.pasos li { counter-increment: paso; break-inside: avoid; position: relative; padding: 14px 14px 14px 76px; min-height: 165px; font-size: 32px; line-height: 1.25; border-left: 6px solid transparent; transition: opacity var(--t) var(--curva), color .25s ease, background .25s ease, border-color .25s ease; }
+.pasos li::before { content: counter(paso); position: absolute; left: 18px; top: 12px; font: 700 46px var(--mono); color: var(--acento); }
+.pasos li b { display: block; }
+.pasos li .mono { display: block; font-size: 25px; color: var(--suave); margin-top: 6px; }
+.pasos li.activo { background: var(--tinte); border-left-color: var(--acento); }
+.aviso-pasos { position: absolute; left: 110px; top: 900px; font-size: 34px; font-weight: 700; color: var(--acento); }
+
+/* ---- entrega -------------------------------------------------------------- */
+.zip { position: absolute; left: 110px; top: 180px; width: 760px; }
+.zip .raiz { font: 700 36px var(--mono); padding: 16px 24px; border: 3px solid var(--acento); background: var(--tinte); }
+.zip ul { list-style: none; margin: 0; padding: 0 0 0 60px; border-left: 3px solid var(--acento); margin-left: 40px; }
+.zip li { position: relative; font: 400 32px var(--mono); padding: 22px 0 0 0; }
+.zip li::before { content: ""; position: absolute; left: -60px; top: 44px; width: 46px; border-top: 3px solid var(--acento); }
+.zip li span { display: block; font: 400 26px var(--letra); color: var(--suave); margin-top: 4px; }
+.reglas { position: absolute; left: 960px; top: 180px; width: 850px; display: flex; flex-direction: column; gap: 40px; }
+.reglas > div { border-top: 6px solid var(--acento); padding-top: 16px; transition: opacity var(--t) ease; }
+.reglas h3 { font-size: 40px; font-weight: 700; margin-bottom: 8px; }
+.reglas p { font-size: 30px; line-height: 1.35; color: var(--suave); }
+.reglas .alerta { border-top-color: var(--error); }
+.reglas .alerta h3 { color: var(--error); }
+.izq .lineas { font-size: 27px; line-height: 1.42; padding: 10px 0; }
+.tabla3 { top: 290px; }
+.tabla3 table.dh { font-size: 50px; }
+.tabla3 table.dh th { font-size: 36px; padding: 14px 34px; }
+.tabla3 table.dh td { padding: 24px 34px; }
+.tabla3 table.dh td:first-child { font-size: 54px; }
+.tabla3 table.dh .ord { font-size: 24px; }
+.tabla4 table.dh { font-size: 46px; }
+.reparto4 .lineas { font-size: 32px; }
+.izq .lineas { font-size: 34px; }
+.izq { width: 820px; }
+.flujo .lineas { font-size: 28px; }
+.flujo { top: 170px; }
+.reparto4 .lineas { min-height: 220px; }

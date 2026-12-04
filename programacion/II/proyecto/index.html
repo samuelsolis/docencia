@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programación · Actividad · Elecciones y método D'Hondt</title>
+  <link rel="stylesheet" href="tema.css">
+  <link rel="stylesheet" href="base.css">
+</head>
+<body>
+<div id="marco">
+<div id="escenario">
+
+<!-- 1 · Portada -->
+<section class="escena" data-id="portada" data-titulo="Portada">
+  <img class="sello" src="logo-uex.png" alt="Logotipo de la Universidad de Extremadura">
+  <div class="portada">
+    <h1>Elecciones y<br>método D'Hondt</h1>
+    <div class="regla"></div>
+    <p>Programación · Actividad recuperable 3</p>
+    <p>Escuela Politécnica · Universidad de Extremadura</p>
+  </div>
+  <aside class="nota" data-beat="1">Os presento la tercera actividad del bloque de actividades recuperables: un proyecto completo, que diseñáis vosotros desde cero. Vale el 70 % del bloque. En unos minutos os cuento qué hace el programa, cómo funciona el método D'Hondt, qué ficheros lee y escribe, y qué normas hay que cumplir. Todo está en el enunciado del aula virtual.</aside>
+</section>
+
+<!-- 2 · Qué hace el programa -->
+<section class="escena" data-id="programa" data-titulo="Qué hace el programa">
+  <h2 class="titular">Qué hace el programa</h2>
+  <div class="flujo">
+    <div class="txt">
+      <p class="barra-f">escrutinio.txt</p>
+      <div class="lineas"><p>4</p><p>3.0</p><p>1500</p><p>M001;PDDD;40</p><p>M001;PBBB;120</p><p>M001;PEEE;85</p><p>M001;BLANCOS;5</p><p>M001;NULOS;12</p><p class="sigue">…</p></div>
+    </div>
+    <div class="flecha" data-in="2"><svg viewBox="0 0 120 40" width="110" height="40"><line x1="8" y1="20" x2="100" y2="20" stroke="currentColor" stroke-width="6"/><polygon points="112,20 92,6 92,34" fill="currentColor"/></svg></div>
+    <div class="prog" data-in="2"><b>Tu programa</b><span>C++ · TAD Partido<br>y TAD Escrutinio</span></div>
+    <div class="flecha" data-in="2"><svg viewBox="0 0 120 40" width="110" height="40"><line x1="8" y1="20" x2="100" y2="20" stroke="currentColor" stroke-width="6"/><polygon points="112,20 92,6 92,34" fill="currentColor"/></svg></div>
+    <div class="salidas">
+      <div class="txt" data-in="2">
+        <p class="barra-f">resumen.txt</p>
+        <div class="lineas"><p>Electores: 1500</p><p>Votos emitidos: 1034</p><p class="sigue">…</p><p>PBBB;420;42.25</p><p>PEEE;350;35.21</p><p class="sigue">…</p></div>
+      </div>
+      <div class="txt" data-in="3">
+        <p class="barra-f">reparto.txt</p>
+        <div class="lineas"><p>ASIGNACIÓN</p><p>Escaño 1: PBBB (cociente: 420.00)</p><p class="sigue">…</p><p>COMPOSICIÓN FINAL</p><p>PBBB;2</p><p class="sigue">…</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pie2">
+    <p data-in="1">Los votos de <b>cada mesa</b></p>
+    <p data-in="2">El <b>escrutinio</b>: totales y porcentajes</p>
+    <p data-in="3">El <b>reparto de escaños</b> con D'Hondt</p>
+  </div>
+  <aside class="nota" data-beat="1">El programa lee un único fichero, escrutinio.txt, con el recuento de cada mesa electoral: en cada línea, una mesa, un partido y sus votos. Arriba van tres datos generales que veremos luego.</aside>
+  <aside class="nota" data-beat="2">Con eso hace el escrutinio: suma los votos de cada partido en todas las mesas, los blancos y los nulos, y escribe resumen.txt con los totales, la participación y la lista de partidos ordenada por votos.</aside>
+  <aside class="nota" data-beat="3">Y después reparte los escaños con el método D'Hondt, el de la ley electoral española, y lo escribe en reparto.txt. Los nombres de los tres ficheros son exactamente estos, y escrutinio.txt va en la carpeta raíz del proyecto.</aside>
+</section>
+
+<!-- 3 · Método D'Hondt -->
+<section class="escena" data-id="dhondt" data-titulo="Método D'Hondt">
+  <h2 class="titular">Método D'Hondt</h2>
+  <p class="datos">Se reparten <b>4</b> escaños</p>
+  <div class="tabla3">
+    <table class="dh">
+      <tr><th>Partido</th><th>Votos</th><th data-in="2">÷1</th><th data-in="2" style="transition-delay:.15s">÷2</th><th data-in="2" style="transition-delay:.3s">÷3</th><th data-in="2" style="transition-delay:.45s">÷4</th><th data-in="7">Escaños</th></tr>
+      <tr><td>A</td><td>420</td><td data-in="2" data-on="3:gana">420.00<i class="ord">1º</i></td><td data-in="2" data-on="5:gana" style="transition-delay:.15s">210.00<i class="ord">3º</i></td><td data-in="2" data-on="7:apagado" style="transition-delay:.3s">140.00</td><td data-in="2" data-on="7:apagado" style="transition-delay:.45s">105.00</td><td class="esc" data-in="7">2</td></tr>
+      <tr><td>B</td><td>350</td><td data-in="2" data-on="4:gana">350.00<i class="ord">2º</i></td><td data-in="2" data-on="6:gana" style="transition-delay:.15s">175.00<i class="ord">4º</i></td><td data-in="2" data-on="7:apagado" style="transition-delay:.3s">116.67</td><td data-in="2" data-on="7:apagado" style="transition-delay:.45s">87.50</td><td class="esc" data-in="7">2</td></tr>
+      <tr><td>C</td><td>130</td><td data-in="2" data-on="7:apagado">130.00</td><td data-in="2" data-on="7:apagado" style="transition-delay:.15s">65.00</td><td data-in="2" data-on="7:apagado" style="transition-delay:.3s">43.33</td><td data-in="2" data-on="7:apagado" style="transition-delay:.45s">32.50</td><td class="esc" data-in="7">0</td></tr>
+    </table>
+  </div>
+  <aside class="nota" data-beat="1">El ejemplo del enunciado: tres partidos que ya han superado la barrera electoral, con 420, 350 y 130 votos, y 4 escaños que repartir.</aside>
+  <aside class="nota" data-beat="2">Se dividen los votos de cada partido entre 1, 2, 3… hasta N, el número de escaños. Así sale esta tabla de cocientes.</aside>
+  <aside class="nota" data-beat="3">Ahora se cogen los N cocientes más altos. El primero, 420: un escaño para A.</aside>
+  <aside class="nota" data-beat="4">El segundo, 350: un escaño para B.</aside>
+  <aside class="nota" data-beat="5">El tercero es 210, que es A dividido entre 2: A se lleva otro.</aside>
+  <aside class="nota" data-beat="6">Y el cuarto, 175, B entre 2. Ya están los cuatro.</aside>
+  <aside class="nota" data-beat="7">Resultado: A dos escaños, B dos y C ninguno, aunque haya superado la barrera. El resto de la tabla no se usa.</aside>
+</section>
+
+<!-- 4 · Sin la tabla -->
+<section class="escena" data-id="sin-tabla" data-titulo="Escaño a escaño">
+  <h2 class="titular">Escaño a escaño, sin la tabla</h2>
+  <div class="formula"><span>cociente =</span><span class="frac"><span>votos del partido</span><span>escaños que ya tiene + 1</span></span></div>
+  <div class="tabla4">
+    <table class="dh">
+      <tr><th>Partido</th><th>Votos</th><th>Escaños</th><th>Cociente</th></tr>
+      <tr><td>A</td><td>420</td>
+        <td><div class="apila"><span data-out="2">0</span><span data-in="2" data-out="4">1</span><span data-in="4" class="esc">2</span></div></td>
+        <td data-on="1-1:max 3-3:max 5:apagado"><div class="apila"><span data-out="2">420.00</span><span data-in="2" data-out="4">210.00</span><span data-in="4">140.00</span></div></td></tr>
+      <tr><td>B</td><td>350</td>
+        <td><div class="apila"><span data-out="3">0</span><span data-in="3" data-out="5">1</span><span data-in="5">2</span></div></td>
+        <td data-on="2-2:max 4-4:max 5:apagado"><div class="apila"><span data-out="3">350.00</span><span data-in="3" data-out="5">175.00</span><span data-in="5">116.67</span></div></td></tr>
+      <tr><td>C</td><td>130</td><td>0</td><td data-on="5:apagado">130.00</td></tr>
+    </table>
+  </div>
+  <div class="reparto4 txt">
+    <p class="barra-f">reparto.txt</p>
+    <div class="lineas">
+      <p data-in="2">Escaño 1: A (420.00)</p>
+      <p data-in="3">Escaño 2: B (350.00)</p>
+      <p data-in="4">Escaño 3: A (210.00)</p>
+      <p data-in="5">Escaño 4: B (175.00)</p>
+    </div>
+  </div>
+  <p class="ilustrativo">Formato del fichero simplificado; el real, más adelante</p>
+  <aside class="nota" data-beat="1">La tabla es la forma más fácil de verlo, pero no hace falta construirla. Se reparte escaño a escaño: en cada paso se calcula el cociente de cada partido, votos entre escaños que ya tiene más uno, y el mayor se lleva el escaño. Al principio nadie tiene escaños, así que gana el más votado: A, 420.</aside>
+  <aside class="nota" data-beat="2">A ya tiene un escaño: su cociente pasa a ser 420 entre 2, 210. Ahora el mayor es B, con 350.</aside>
+  <aside class="nota" data-beat="3">B tiene un escaño, su cociente baja a 175. El mayor vuelve a ser A, con 210.</aside>
+  <aside class="nota" data-beat="4">A llega a dos escaños y baja a 140. El mayor es B, 175.</aside>
+  <aside class="nota" data-beat="5">Cuarto escaño para B y se acaba, porque ya se han repartido los cuatro. El resultado es el mismo que con la tabla, y a la derecha tenéis lo que acaba en reparto.txt: qué partido gana cada escaño y con qué cociente. Fijaos en que en cada paso el partido que gana es el de mayor cociente, y eso hay que buscarlo.</aside>
+</section>
+
+<!-- 5 · Fichero de entrada -->
+<section class="escena" data-id="entrada" data-titulo="Fichero de entrada">
+  <h2 class="titular">Entrada · escrutinio.txt</h2>
+  <div class="izq txt">
+    <p class="barra-f">escrutinio.txt</p>
+    <div class="lineas con-act">
+      <p data-on="1-1:act">4</p>
+      <p data-on="1-1:act">3.0</p>
+      <p data-on="1-1:act">1500</p>
+      <p data-on="2-2:act">M001;PDDD;40</p>
+      <p data-on="2-2:act">M001;PBBB;120</p>
+      <p data-on="2-2:act">M001;PEEE;85</p>
+      <p data-on="3-3:act">M001;BLANCOS;5</p>
+      <p data-on="3-3:act">M001;NULOS;12</p>
+      <p data-on="2-2:act">M002;PDDD;55</p>
+      <p data-on="2-2:act">M002;PEEE;110</p>
+      <p data-on="2-2:act">M002;PAAA;17</p>
+      <p class="sigue">… hasta el final del fichero</p>
+    </div>
+  </div>
+  <div class="der apila">
+    <div class="anota" data-out="2">
+      <div class="etq"><span>4</span><span>escaños que se reparten (0 &lt; N ≤ 50)</span><span>3.0</span><span>barrera electoral, en %</span><span>1500</span><span>personas en el censo</span></div>
+    </div>
+    <div class="anota" data-in="2" data-out="3">
+      <p class="mono">MESA;SIGLAS;VOTOS</p>
+      <p>Un partido aparece en <b>muchas mesas</b>, desordenado</p>
+      <p>No todas las mesas tienen votos de todos</p>
+      <p>Entre <b>1 y 20</b> partidos, no se sabe cuántos</p>
+    </div>
+    <div class="anota" data-in="3">
+      <p><span class="mono">BLANCOS</span> y <span class="mono">NULOS</span> no son partidos</p>
+      <p>Se acumulan aparte, mesa a mesa</p>
+      <p>El fichero no tiene errores</p>
+    </div>
+  </div>
+  <aside class="nota" data-beat="1">Las tres primeras líneas son generales: los escaños que se reparten, la barrera electoral en porcentaje y las personas del censo.</aside>
+  <aside class="nota" data-beat="2">Después, hasta el final del fichero, una línea por mesa y partido, separada por punto y coma. El mismo partido sale en muchas mesas y sin orden, y no sabéis de antemano cuántos partidos hay: entre 1 y 20. Así que al leer hay que buscar si el partido ya está; si está, se le suman los votos y, si no, se añade.</aside>
+  <aside class="nota" data-beat="3">BLANCOS y NULOS son palabras reservadas: no son partidos, se acumulan aparte. Podéis suponer que el fichero sigue siempre este formato y no trae errores.</aside>
+</section>
+
+<!-- 6 · resumen.txt -->
+<section class="escena" data-id="resumen" data-titulo="resumen.txt">
+  <h2 class="titular">Salida 1 · resumen.txt</h2>
+  <div class="izq txt">
+    <p class="barra-f">resumen.txt</p>
+    <div class="lineas con-act">
+      <p data-on="1-1:act">Electores: 1500</p>
+      <p data-on="1-1:act">Votos emitidos: 1034</p>
+      <p data-on="1-1:act">Votos en blanco: 12</p>
+      <p data-on="1-1:act">Votos nulos: 40</p>
+      <p data-on="1-1:act">Participación: 68.93%</p>
+      <p data-on="1-1:act">Votos válidos: 994</p>
+      <p data-on="2-2:act">Barrera electoral: 3.00% (30 votos)</p>
+      <p class="vacia"></p>
+      <p data-on="3-3:act">PBBB;420;42.25</p>
+      <p data-on="3-3:act">PEEE;350;35.21</p>
+      <p data-on="3-3:act">PDDD;130;13.08</p>
+      <p data-on="3-3:act">PAAA;52;5.23</p>
+      <p data-on="3-3:act">PCCC;30;3.02</p>
+    </div>
+  </div>
+  <div class="der apila">
+    <div class="anota" data-out="2">
+      <p class="cuenta">emitidos = partidos + <b>blancos</b> + <b>nulos</b></p>
+      <p class="cuenta">válidos &nbsp;= partidos + <b>blancos</b></p>
+      <p class="cuenta">participación = emitidos / electores</p>
+    </div>
+    <div class="anota" data-in="2" data-out="3">
+      <p class="cuenta">3 % de 994 = 29.82 → <b>30</b></p>
+      <p>Se redondea hacia arriba: <span class="mono">ceil</span>, de <span class="mono">&lt;cmath&gt;</span></p>
+    </div>
+    <div class="anota" data-in="3">
+      <p class="mono">SIGLAS;VOTOS;PORCENTAJE</p>
+      <p>Todos los partidos, de <b>más a menos votos</b></p>
+      <p>Porcentaje sobre los <b>votos válidos</b></p>
+      <p>Reales con dos decimales:</p>
+      <pre class="codigo panel">salida &lt;&lt; fixed &lt;&lt; setprecision(2);</pre>
+    </div>
+  </div>
+  <aside class="nota" data-beat="1">Primer fichero de salida. Arriba, los datos globales. Ojo con la diferencia entre emitidos y válidos: los emitidos son todos los votos, y los válidos quitan los nulos, pero los blancos sí cuentan. La participación es emitidos entre electores.</aside>
+  <aside class="nota" data-beat="2">La barrera: el porcentaje leído del fichero, y cuántos votos supone sobre los válidos, redondeado hacia arriba con ceil. Aquí, 3 % de 994 son 29,82, o sea 30 votos.</aside>
+  <aside class="nota" data-beat="3">Y la lista de todos los partidos con votos, ordenada de más a menos votos, con su porcentaje sobre los válidos. Para los dos decimales, fixed y setprecision(2) de iomanip, una sola vez sobre el flujo de salida. Fijaos en que PCCC tiene justo 30 votos, el 3,02 %: entra por los pelos.</aside>
+</section>
+
+<!-- 7 · reparto.txt -->
+<section class="escena" data-id="reparto" data-titulo="reparto.txt">
+  <h2 class="titular">Salida 2 · reparto.txt</h2>
+  <div class="izq txt">
+    <p class="barra-f">reparto.txt</p>
+    <div class="lineas con-act">
+      <p data-on="1-1:act">ASIGNACIÓN</p>
+      <p data-on="1-1:act">Escaño 1: PBBB (cociente: 420.00)</p>
+      <p data-on="1-1:act">Escaño 2: PEEE (cociente: 350.00)</p>
+      <p data-on="1-1:act">Escaño 3: PBBB (cociente: 210.00)</p>
+      <p data-on="1-1:act">Escaño 4: PEEE (cociente: 175.00)</p>
+      <p class="vacia"></p>
+      <p data-on="2-2:act">COMPOSICIÓN FINAL</p>
+      <p data-on="2-2:act">PBBB;2</p>
+      <p data-on="2-2:act">PEEE;2</p>
+      <p data-on="2-2:act">PDDD;0</p>
+      <p data-on="2-2:act">PAAA;0</p>
+      <p data-on="2-2:act">PCCC;0</p>
+    </div>
+  </div>
+  <div class="der apila">
+    <div class="anota" data-out="2">
+      <p>Primero se quitan los que <b>no llegan a la barrera</b></p>
+      <p>Después, D'Hondt escaño a escaño</p>
+      <p>Cada escaño: quién lo gana y con qué cociente</p>
+    </div>
+    <div class="anota" data-in="2">
+      <p class="mono">SIGLAS;ESCAÑOS</p>
+      <p>Todos los que <b>superan la barrera</b>, también los que se quedan con 0</p>
+      <p>De más a menos votos</p>
+    </div>
+  </div>
+  <aside class="nota" data-beat="1">Segundo fichero. Antes del reparto se filtran los partidos: solo entran los que tienen un porcentaje mayor o igual que la barrera. Luego, el reparto que acabamos de ver, escaño a escaño. Son los mismos números del ejemplo, ahora con siglas: PBBB es el A y PEEE el B.</aside>
+  <aside class="nota" data-beat="2">Y la composición final: todos los partidos que superaron la barrera, ordenados por votos, con sus escaños, aunque sean cero. En este ejemplo los cinco superan el 3 %.</aside>
+</section>
+
+<!-- 8 · Normas -->
+<section class="escena" data-id="normas" data-titulo="Normas">
+  <h2 class="titular">Normas que penalizan</h2>
+  <ol class="normas">
+    <li data-in="1"><b>1</b><strong>Solo lo visto en la asignatura</strong><span>Sin clases, punteros, memoria dinámica ni STL. Ficheros como en teoría</span></li>
+    <li data-in="2"><b>2</b><strong>Sin variables globales</strong><span>Todo por parámetros; solo constantes <span class="mono">const</span></span></li>
+    <li data-in="3"><b>3</b><strong>Un único <span class="mono">return</span>, al final</strong><span>Ni <span class="mono">break</span> fuera de <span class="mono">switch</span>, ni <span class="mono">continue</span>, ni <span class="mono">goto</span></span></li>
+    <li data-in="4"><b>4</b><strong>Dos TAD como mínimo</strong><span><span class="mono">Partido</span> y <span class="mono">Escrutinio</span>, cada uno con su .h y su .cpp. Sus campos no se tocan desde fuera</span></li>
+    <li data-in="5"><b>5</b><strong>Especificación y pruebas</strong><span>PRE, POST y COMPL con el tamaño del problema. Pruebas de cada TAD, casos normales y frontera</span></li>
+  </ol>
+  <aside class="nota" data-beat="1">Estas normas, si no se cumplen, bajan la nota directamente. La primera: solo programación estructurada con lo que hemos visto. Nada de clases, punteros, new ni vector o string de la STL más allá de lo usado en clase. Y los ficheros, como en teoría.</aside>
+  <aside class="nota" data-beat="2">Sin variables globales: todo se pasa por parámetros. Las constantes globales sí.</aside>
+  <aside class="nota" data-beat="3">Cada función, como mucho un return y en la última línea. Y sin break fuera de un switch, ni continue, ni goto. Los bucles se cortan con su condición.</aside>
+  <aside class="nota" data-beat="4">Al menos dos TAD: uno para un partido y otro para el escrutinio completo, cada uno en su .h y su .cpp. Y desde fuera de su .cpp nunca se accede a los campos: siempre a través de sus operaciones.</aside>
+  <aside class="nota" data-beat="5">En el .h, cada operación con su precondición, su postcondición y su complejidad, diciendo cuál es el tamaño del problema. Y cada TAD con su biblioteca de pruebas, pruebas…h y pruebas….cpp, con el diseño de cada caso documentado en el .h, como en las prácticas.</aside>
+</section>
+
+<!-- 9 · Hitos -->
+<section class="escena" data-id="hitos" data-titulo="Hitos">
+  <h2 class="titular">Ocho hitos</h2>
+  <ol class="pasos">
+    <li data-on="1-1:activo"><b>Diseñar los TAD</b><span class="mono">partido.h · escrutinio.h · PRE, POST, COMPL</span></li>
+    <li data-on="1-1:activo"><b>TAD Partido y sus pruebas</b><span class="mono">siglas, votos, escaños, cociente</span></li>
+    <li data-on="1-1:activo"><b>TAD Escrutinio en memoria y sus pruebas</b><span class="mono">iniciar, buscar, añadir, acumular, totales</span></li>
+    <li data-on="2-2:activo"><b>Cargar escrutinio.txt</b><span class="mono">cabecera, mesas, BLANCOS y NULOS</span></li>
+    <li data-on="2-2:activo"><b>Ordenar y escribir resumen.txt</b><span class="mono">de más a menos votos, dos decimales</span></li>
+    <li data-on="2-2:activo"><b>Barrera, D'Hondt y reparto.txt</b><span class="mono">al menos 4 casos de prueba</span></li>
+    <li data-on="3-3:activo"><b>main.cpp y pruebas de integración</b><span class="mono">varios juegos de datos, sin warnings</span></li>
+    <li data-on="3-3:activo"><b>Revisar normas y escribir la memoria</b><span class="mono">PDF o DOC</span></li>
+  </ol>
+  <p class="aviso-pasos" data-in="4">No pases al siguiente hasta que compile y pasen tus pruebas</p>
+  <aside class="nota" data-beat="1">El enunciado propone ocho hitos; es una guía, la podéis adaptar. Los tres primeros son en memoria: diseñar los dos TAD con su especificación, implementar Partido con sus pruebas y luego Escrutinio, que guarda los partidos con su contador y los datos generales.</aside>
+  <aside class="nota" data-beat="2">Después los ficheros: cargar escrutinio.txt, ordenar y escribir el resumen, y filtrar por la barrera, repartir y escribir el reparto. Para el reparto se piden al menos cuatro casos de prueba: partidos justo en el límite de la barrera, partidos que la superan pero se quedan sin escaño, y el reparto completo.</aside>
+  <aside class="nota" data-beat="3">Por último, el main que lo une todo, probado con varios ficheros, y repasar las normas y escribir la memoria.</aside>
+  <aside class="nota" data-beat="4">Y lo importante: no paséis al siguiente hito hasta que el anterior compile y pase sus pruebas.</aside>
+</section>
+
+<!-- 10 · Entrega -->
+<section class="escena" data-id="entrega" data-titulo="Entrega y evaluación">
+  <h2 class="titular">Entrega y evaluación</h2>
+  <div class="zip">
+    <p class="raiz">nombre1_nombre2.zip</p>
+    <ul>
+      <li>memoria.pdf <span>o DOC: introducción, análisis y diseño, planificación, conclusiones</span></li>
+      <li>proyecto.zip <span>todo lo necesario para compilar y ejecutar</span></li>
+    </ul>
+  </div>
+  <div class="reglas">
+    <div data-in="1"><h3>En pareja o individual</h3><p>Los dos suben lo mismo; los dos nombres en la memoria, en los fuentes y en el zip</p></div>
+    <div data-in="2"><h3>Prueba individual</h3><p>En la última sesión de laboratorio, oral o escrita: preguntas o una modificación. Si no se supera, un 0</p></div>
+    <div class="alerta" data-in="3"><h3>Sin IA para el código</h3><p>Ni para generarlo ni para depurarlo. Copiar o dejar el proyecto: 0 en la asignatura para todos</p></div>
+  </div>
+  <aside class="nota" data-beat="1">Se entrega un único zip con vuestros nombres, con la memoria y el proyecto comprimido. La memoria lleva portada con autores, grupo y profesorado, y cuatro apartados: introducción, análisis y diseño de cada TAD, planificación con las horas de cada uno, y conclusiones. Se puede hacer en pareja o solo; en pareja, los dos subís exactamente lo mismo.</aside>
+  <aside class="nota" data-beat="2">Entregar a tiempo es imprescindible, pero la nota depende de la prueba individual en la última sesión de laboratorio, aunque lo hayáis hecho en pareja: preguntas sobre vuestro código o una modificación. Si no la superáis, la actividad es un 0. Por eso cada uno tiene que conocer todo el proyecto.</aside>
+  <aside class="nota" data-beat="3">Y dos avisos serios. No se permite IA generativa para escribir ni depurar código; solo para revisar la ortografía de la memoria. Y hay software de detección de copias: ver el programa de otro es copiar, y dejar el tuyo también. Todos los implicados, un 0 en la asignatura. Dudas, al foro de la asignatura.</aside>
+</section>
+
+  <div id="progreso"></div>
+</div>
+</div>
+
+<div id="general"></div>
+<div id="apagon"></div>
+<div id="ayuda">→ / clic: siguiente · ← : anterior · O: escenas · P: presentador · F: pantalla completa · B: negro</div>
+
+<script src="motor.js"></script>
+<script src="escenas.js"></script>
+</body>
+</html>
