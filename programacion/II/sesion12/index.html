@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programación · Sesión 12 · Proyecto D'Hondt</title>
+  <link rel="stylesheet" href="tema.css">
+  <link rel="stylesheet" href="base.css">
+</head>
+<body>
+<div id="marco">
+<div id="escenario">
+
+<!-- 1 · Portada -->
+<section class="escena" data-id="portada" data-titulo="Portada">
+  <img class="sello" src="logo-uex.png" alt="Logotipo de la Universidad de Extremadura">
+  <div class="portada">
+    <h1>Proyecto<br>Elecciones y<br>método D'Hondt</h1>
+    <div class="regla"></div>
+    <p>Programación · Sesión 12</p>
+    <p>Ingeniería Informática · Escuela Politécnica · Universidad de Extremadura</p>
+  </div>
+</section>
+
+<!-- 2 · Por qué hito vas -->
+<section class="escena" data-id="hitos" data-titulo="¿Por qué hito vas?">
+  <h2 class="titular">¿Por qué hito vas?</h2>
+  <ol class="pasos">
+    <li data-on="2-2:activo"><b>Diseñar los TAD</b><span class="mono">partido.h · escrutinio.h · PRE, POST, COMPL</span></li>
+    <li data-on="2-2:activo"><b>TAD Partido y sus pruebas</b><span class="mono">pruebasPartido</span></li>
+    <li data-on="2-2:activo"><b>TAD Escrutinio en memoria y sus pruebas</b><span class="mono">pruebasEscrutinio</span></li>
+    <li data-on="3-3:activo"><b>Cargar escrutinio.txt</b><span class="mono">cabecera, mesas, BLANCOS y NULOS</span></li>
+    <li data-on="3-3:activo"><b>Ordenar y escribir resumen.txt</b><span class="mono">de más a menos votos, dos decimales</span></li>
+    <li data-on="4-4:activo"><b>Barrera, D'Hondt y reparto.txt</b><span class="mono">al menos 4 casos de prueba</span></li>
+    <li data-on="4-4:activo"><b>main.cpp y pruebas de integración</b><span class="mono">varios juegos de datos, sin warnings</span></li>
+    <li data-on="4-4:activo"><b>Revisar normas y escribir la memoria</b><span class="mono">PDF o DOC</span></li>
+  </ol>
+  <p class="aviso-pasos" data-in="5">En cada hito: especificar, escribir las pruebas, implementar. Y no pasar al siguiente sin que pasen</p>
+</section>
+
+<!-- 3 · Líneas rojas -->
+<section class="escena" data-id="normas" data-titulo="Líneas rojas">
+  <h2 class="titular">Líneas rojas</h2>
+  <ol class="normas">
+    <li class="roja" data-in="1"><b>1</b><strong>Ni IA ni copias</strong><span>Prohibida la IA generativa para escribir o depurar código; solo revisión ortográfica/redacción de la memoria</span></li>
+    <li data-in="2"><b>2</b><strong>Restricciones de código</strong><span>Sin globales (solo <span class="mono">const</span>), un único <span class="mono">return</span>, sin <span class="mono">break</span> fuera de <span class="mono">switch</span> ni <span class="mono">continue</span>, sin punteros ni STL (<span class="mono">std::vector</span>, <span class="mono">std::sort</span>…)</span></li>
+    <li data-in="3"><b>3</b><strong>Ficheros como en teoría</strong><span>Con las instrucciones que os hemos dado, no de otras formas</span></li>
+    <li data-in="4"><b>4</b><strong>Prueba individual</strong><span>En la última sesión de laboratorio: defender tu código y hacerle una modificación</span></li>
+  </ol>
+</section>
+
+<!-- 4 · Encapsulamiento -->
+<section class="escena" data-id="tad" data-titulo="Encapsulamiento">
+  <h2 class="titular">Los campos de un TAD, solo dentro de su <span class="mono">.cpp</span></h2>
+  <div class="enc4">
+    <div class="caso4 bien">
+      <p class="fichero">estudiante.cpp</p>
+      <pre class="codigo panel">string obtenerNombre (Estudiante e) {
+    return e.nombre;
+}</pre>
+      <p class="veredicto">✓ Dentro del TAD Estudiante, sí</p>
+    </div>
+    <div class="col4">
+      <div class="caso4 mal" data-in="2">
+        <p class="fichero">grupo.cpp</p>
+        <pre class="codigo panel">g.vector[i].nombre == nombre</pre>
+        <p class="veredicto">✗ Desde otro TAD, no</p>
+      </div>
+      <div class="caso4 bien" data-in="3">
+        <p class="fichero">grupo.cpp</p>
+        <pre class="codigo panel">obtenerNombre(g.vector[i]) == nombre</pre>
+        <p class="veredicto">✓ Con las operaciones de Estudiante</p>
+      </div>
+    </div>
+  </div>
+  <p class="pie4" data-in="4">En el proyecto, igual: los campos de <span class="mono">Partido</span>, solo en <span class="mono">partido.cpp</span>; desde <span class="mono">escrutinio.cpp</span>, con sus operaciones</p>
+</section>
+
+<!-- 5 · escrutinio.txt: >> y getline -->
+<section class="escena" data-id="lectura" data-titulo=">> y getline">
+  <h2 class="titular"><span class="mono">&gt;&gt;</span> y <span class="mono">getline</span> en <span class="mono">escrutinio.txt</span></h2>
+  <div class="izq txt">
+    <p class="barra-f">escrutinio.txt</p>
+    <div class="lineas">
+      <p><span class="tk" data-on="1-1:act">4</span><span class="tk salto" data-on="3-3:pend">↵</span></p>
+      <p><span class="tk" data-on="1-1:act">3.0</span><span class="tk salto" data-on="3-3:pend">↵</span></p>
+      <p><span class="tk" data-on="1-1:act">1500</span><span class="tk salto" data-on="3-3:pend">↵</span></p>
+      <p><span class="tk" data-on="2-2:act">M001</span>;<span class="tk" data-on="2-2:act">PDDD</span>;<span class="tk" data-on="1-1:act">40</span><span class="tk salto" data-on="3-3:pend">↵</span></p>
+      <p><span class="tk" data-on="2-2:act">M001</span>;<span class="tk" data-on="2-2:act">PBBB</span>;<span class="tk" data-on="1-1:act">120</span><span class="tk salto" data-on="3-3:pend">↵</span></p>
+      <p><span class="tk" data-on="2-2:act">M001</span>;<span class="tk" data-on="2-2:act">PEEE</span>;<span class="tk" data-on="1-1:act">85</span><span class="tk salto" data-on="3-3:pend">↵</span></p>
+      <p><span class="tk" data-on="2-2:act">M001</span>;<span class="tk" data-on="2-2:act">BLANCOS</span>;<span class="tk" data-on="1-1:act">5</span><span class="tk salto" data-on="3-3:pend">↵</span></p>
+      <p><span class="tk" data-on="2-2:act">M001</span>;<span class="tk" data-on="2-2:act">NULOS</span>;<span class="tk" data-on="1-1:act">12</span><span class="tk salto" data-on="3-3:pend">↵</span></p>
+      <p class="sigue">…</p>
+    </div>
+  </div>
+  <div class="der">
+    <div class="lee5">
+      <p data-in="1"><b>Números</b><span>con <span class="mono">&gt;&gt;</span></span></p>
+      <p data-in="2"><b>Texto</b><span>con <span class="mono">getline(…, ';')</span></span></p>
+      <p data-in="3"><b>Saltos de línea</b><span>Recordad: hay que leerlos</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Reparto: escaño a escaño -->
+<section class="escena" data-id="reparto1" data-titulo="Reparto · escaño a escaño">
+  <h2 class="titular">Reparto D'Hondt 1 · Escaño a escaño</h2>
+  <div class="formula"><span>cociente =</span><span class="frac"><span>votos del partido</span><span>escaños que ya tiene + 1</span></span></div>
+  <div class="tabla4">
+    <table class="dh">
+      <tr><th>Partido</th><th>Votos</th><th>Escaños</th><th>Cociente</th></tr>
+      <tr><td>A</td><td>420</td>
+        <td><div class="apila"><span data-out="2">0</span><span data-in="2" data-out="4">1</span><span data-in="4" class="esc">2</span></div></td>
+        <td data-on="1-1:max 3-3:max 5:apagado"><div class="apila"><span data-out="2">420.00</span><span data-in="2" data-out="4">210.00</span><span data-in="4">140.00</span></div></td></tr>
+      <tr><td>B</td><td>350</td>
+        <td><div class="apila"><span data-out="3">0</span><span data-in="3" data-out="5">1</span><span data-in="5" class="esc">2</span></div></td>
+        <td data-on="2-2:max 4-4:max 5:apagado"><div class="apila"><span data-out="3">350.00</span><span data-in="3" data-out="5">175.00</span><span data-in="5">116.67</span></div></td></tr>
+      <tr><td>C</td><td>130</td><td>0</td><td data-on="5:apagado">130.00</td></tr>
+    </table>
+  </div>
+  <div class="reparto4 asign">
+    <p class="cab-asign">4 escaños</p>
+    <p data-in="2">Escaño 1 → <b>A</b> <span>420.00</span></p>
+    <p data-in="3">Escaño 2 → <b>B</b> <span>350.00</span></p>
+    <p data-in="4">Escaño 3 → <b>A</b> <span>210.00</span></p>
+    <p data-in="5">Escaño 4 → <b>B</b> <span>175.00</span></p>
+  </div>
+</section>
+
+<!-- 7 · Reparto: vector ordenado de N cocientes -->
+<section class="escena" data-id="reparto2" data-titulo="Reparto · vector de N cocientes">
+  <h2 class="titular">Reparto D'Hondt 2 · Vector ordenado de N cocientes</h2>
+  <div class="coc7">
+    <table class="dh">
+      <tr><th>Partido</th><th>÷ 1</th><th>÷ 2</th><th>÷ 3</th><th>÷ 4</th></tr>
+      <tr><td>A</td>
+        <td data-on="2:mete">420.00</td><td data-on="2:mete">210.00</td><td data-on="2-3:mete 4:cae">140.00</td><td data-on="2-2:mete 3:cae">105.00</td></tr>
+      <tr><td>B</td>
+        <td data-on="3:mete">350.00</td><td data-on="4:mete">175.00</td><td>116.67</td><td>87.50</td></tr>
+      <tr><td>C</td>
+        <td>130.00</td><td>65.00</td><td>43.33</td><td>32.50</td></tr>
+    </table>
+  </div>
+
+  <p class="rot-vec7">Vector de N = 4 cocientes, de mayor a menor</p>
+  <div class="vec7">
+    <div class="hueco7" data-on="2:lleno 2-2:nuevo"><span>[0]</span><div class="apila"><p data-in="2"><b>420.00</b><i>A</i></p></div></div>
+    <div class="hueco7" data-on="2:lleno 2-3:nuevo"><span>[1]</span><div class="apila"><p data-in="2" data-out="3"><b>210.00</b><i>A</i></p><p data-in="3"><b>350.00</b><i>B</i></p></div></div>
+    <div class="hueco7" data-on="2:lleno 2-2:nuevo"><span>[2]</span><div class="apila"><p data-in="2" data-out="3"><b>140.00</b><i>A</i></p><p data-in="3"><b>210.00</b><i>A</i></p></div></div>
+    <div class="hueco7" data-on="2:lleno 2-2:nuevo 4-4:nuevo"><span>[3]</span><div class="apila"><p data-in="2" data-out="3"><b>105.00</b><i>A</i></p><p data-in="3" data-out="4"><b>140.00</b><i>A</i></p><p data-in="4"><b>175.00</b><i>B</i></p></div></div>
+    <div class="cae7">
+      <p data-in="3">105.00 A</p>
+      <p data-in="4">140.00 A</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Memoria y a trabajar -->
+<section class="escena" data-id="memoria" data-titulo="La memoria">
+  <h2 class="titular">La memoria</h2>
+  <div class="mem9">
+    <div class="no9" data-in="1"><h3>No</h3><p>Listados completos de código</p></div>
+    <div class="si9" data-in="2"><h3>Sí</h3>
+      <ul>
+        <li>Diagrama de los TAD</li>
+        <li>Por qué esas estructuras de datos</li>
+        <li>Decisiones de diseño</li>
+        <li>Registro real de horas y tareas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+  <div id="progreso"></div>
+</div>
+</div>
+
+<div id="general"></div>
+<div id="apagon"></div>
+<div id="ayuda">→ / clic: siguiente · ← : anterior · O: escenas · P: presentador · F: pantalla completa · B: negro</div>
+
+<script src="motor.js"></script>
+<script src="escenas.js"></script>
+</body>
+</html>
