@@ -22,7 +22,6 @@
     <p>Programación · Sesión 12</p>
     <p>Grado en Ingeniería de Tecnologías de Telecomunicación<br>Escuela Politécnica · Universidad de Extremadura</p>
   </div>
-  <aside class="nota" data-beat="1">Hoy juntamos dos cosas que habéis visto en teoría esta semana: un vector cuyas casillas no son enteros sino estudiantes, y los ficheros de texto. Os cuento en unos minutos cómo es el proyecto y cómo trabajar, y el resto de la sesión es vuestra.</aside>
 </section>
 
 <!-- 2 · Vectores -->
@@ -36,9 +35,6 @@
 
   <p class="ilustrativo">Valores de ejemplo</p>
 
-  <aside class="nota" data-beat="1">Empezamos por lo conocido. Esto es un vector de enteros: cinco casillas seguidas, cada una con un int, y se llega a cada una por su posición, de la 0 a la 4.</aside>
-  <aside class="nota" data-beat="2">Debajo, otro vector. En una casilla puede ir cualquier tipo: si en cada casilla meto otro vector, tengo un vector de vectores: es lo que visteis la semana pasada, una matriz. m[2] es un vector entero de 4 enteros.</aside>
-  <aside class="nota" data-beat="3">Y si existiera el tipo lagarto, que no existe, tendría un vector de lagartos. Mirad los tres juntos: el vector es el mismo, cinco casillas de la 0 a la 4. Lo único que cambia es lo que hay dentro de cada casilla.</aside>
 </section>
 
 <!-- 3 · Estructuras -->
@@ -58,7 +54,6 @@ Estudiante e;</pre>
     <p><span class="mono">e.nota</span><b>6.5</b></p>
   </div>
 
-  <aside class="nota" data-beat="1">Así que podemos definir nuestro propio tipo. Un struct junta varios datos en uno: un estudiante tiene nombre, apellidos y nota. A cada campo se llega con un punto: e.nombre, e.apellidos, e.nota. En el proyecto Estudiante es un TAD hecho, y desde fuera se usan sus operaciones, obtenerNombre, obtenerNota… Estos datos son los de las pruebas del proyecto.</aside>
 </section>
 
 <!-- 4 · Vectores de estructuras -->
@@ -77,7 +72,6 @@ Estudiante e;</pre>
     <div class="cas libre extra" data-i="99"></div>
   </div>
 
-  <aside class="nota" data-beat="1">Y ese tipo se puede meter en un vector igual que los enteros o los lagartos: un vector de estudiantes. Cada casilla es un estudiante completo.</aside>
 </section>
 
 <!-- 5 · De vectores de estructuras a estructuras con vectores de estructuras -->
@@ -120,10 +114,6 @@ obtenerNota(g.vector[1])      // 8.5</pre>
   <div class="ocup" data-in="2"><span>ocupadas</span><b>3</b></div>
   <p class="ilustrativo" data-in="2" data-out="3">Valores de ejemplo</p>
 
-  <aside class="nota" data-beat="1">Y ese tipo se puede meter en un vector igual que los enteros o los lagartos: un vector de estudiantes. Cada casilla es un estudiante completo.</aside>
-  <aside class="nota" data-beat="2">Ahora al revés: una estructura que tiene dentro un vector. Es el vector de ocupación variable que visteis en teoría: un vector de tamaño fijo, aquí 100, y un contador de cuántas casillas se usan. Las usadas van seguidas desde la 0; de ocupadas en adelante hay basura y no se mira. Van juntos en un struct para que viajen siempre a la vez.</aside>
-  <aside class="nota" data-beat="3">Y juntando las dos cosas: una estructura con un vector de estructuras. Es el TAD Grupo del proyecto: el mismo vector de ocupación variable, pero en cada casilla un estudiante. El campo del vector se llama vector: es solo el nombre que le hemos dado, igual que ocupadas.</aside>
-  <aside class="nota" data-beat="4">Para usarlo: g.vector[1] es un estudiante entero, no un número. Para llegar a su nombre o a su nota, las operaciones del TAD Estudiante sobre esa casilla.</aside>
 </section>
 
 <!-- 6 · Operaciones básicas (en ITT vienen hechas en acta.zip). Cada operación: primero la pregunta, sin código; después el código. -->
@@ -280,19 +270,6 @@ bool estaLleno (Grupo g) {
 
   <p class="ilustrativo">Código de <span class="mono">grupo.cpp</span> de <span class="mono">acta.zip</span>, con alguna línea partida para que quepa · datos de las pruebas</p>
 
-  <aside class="nota" data-beat="1">En vuestro proyecto, las operaciones básicas de Grupo ya vienen hechas. Las repasamos porque son el patrón de todo lo que vais a hacer hoy. Antes de ver el código, pregunta: ¿qué tiene que hacer iniciar para que el grupo quede vacío? ¿Hay que poner las casillas a cero?</aside>
-  <aside class="nota" data-beat="2">Basta con ocupadas a cero. Las casillas no se tocan: no se ponen a cero ni se vacían. Lo que haya en ellas da igual, porque de ocupadas en adelante no se mira nunca.</aside>
-  <aside class="nota" data-beat="3">Ahora el grupo tiene tres estudiantes. Pregunta: ¿qué devuelven cuantos, estaVacio y estaLleno? ¿Qué tienen que mirar para saberlo? ¿Hace falta recorrer el vector?</aside>
-  <aside class="nota" data-beat="4">Las tres son de una línea y todas miran ocupadas. cuantos da 3, no está vacío y no está lleno, porque lleno es llegar a MAX_GRUPO, 100. No recorren nada: complejidad O(1), ya puesta en grupo.h.</aside>
-  <aside class="nota" data-beat="5">Pregunta: queremos saber si Liam Vance está en el grupo. ¿Cómo recorremos el vector? ¿Hasta qué casilla, hasta 100 o hasta ocupadas? ¿Cuándo dejamos de buscar? ¿Cómo comparamos nombre y apellidos si la casilla es un Estudiante?</aside>
-  <aside class="nota" data-beat="6">Es la búsqueda con bandera que habéis visto en teoría: enc empieza a false e i a 0. El while sigue mientras queden casillas ocupadas y no lo hayamos encontrado.</aside>
-  <aside class="nota" data-beat="7">Casilla 0: Oliver Bennett. No coincide, así que i sube a 1. Para llegar al nombre de la casilla se usa obtenerNombre de g.vector[i]: la casilla es un Estudiante.</aside>
-  <aside class="nota" data-beat="8">Casilla 1: Claire Sterling, tampoco. i pasa a 2.</aside>
-  <aside class="nota" data-beat="9">Casilla 2: coinciden nombre y apellidos. enc pasa a true, se copia el estudiante en e y el while se para sin seguir mirando. Devuelve true. Si no lo encontrara, el while acabaría al llegar i a ocupadas y devolvería false. En el peor caso recorre todo: O(n).</aside>
-  <aside class="nota" data-beat="10">Pregunta: queremos meter a Chloe Mercer. ¿En qué casilla va? ¿Hay que buscar el hueco? ¿Cuándo no se puede insertar? Pista: la postcondición no admite dos estudiantes con el mismo nombre y apellidos, y el grupo tiene un máximo.</aside>
-  <aside class="nota" data-beat="11">insertar se apoya en buscar y en estaLleno. Chloe no está y el grupo no está lleno, así que se puede.</aside>
-  <aside class="nota" data-beat="12">Va en la primera casilla libre, que es justo g.vector[g.ocupadas], la 3, y ocupadas sube a 4. Devuelve true. No hay que recorrer nada para encontrar el hueco: ocupadas dice dónde está.</aside>
-  <aside class="nota" data-beat="13">Y si intentamos meter otra vez a Claire Sterling, buscar la encuentra, no se toca el grupo y devuelve false. Ese caso, el del repetido, es uno de los que comprueban las pruebas de insertar. Con iniciar e insertar ya funciona cargarFichero, que vemos ahora.</aside>
 </section>
 
 <!-- 7 · Persistencia -->
@@ -370,17 +347,6 @@ while (getline(entrada, nombre, ';')) {
   </div>
 
 
-  <aside class="nota" data-beat="1">El grupo vive en memoria: cuando el programa termina, se pierde. Para guardarlo hace falta un fichero, que está en disco y se queda. Usamos ficheros de texto, como en teoría.</aside>
-  <aside class="nota" data-beat="2">volcarFichero, que en el proyecto os damos hecha, escribe una línea por estudiante: nombre, punto y coma, apellidos, punto y coma, nota y salto de línea. Se escribe igual que con cout. Fijaos en que se comprueba si se ha podido abrir con if (!salida), igual que en teoría. Este es el fichero real que deja la prueba de ficheros; la nota 4 sale sin decimales.</aside>
-  <aside class="nota" data-beat="3">cargarFichero, también hecha, hace lo contrario: lee el fichero y vuelve a llenar el grupo. Este es su código; vamos a seguirlo paso a paso con la primera línea.</aside>
-  <aside class="nota" data-beat="4">Empieza el while: getline con ';' lee hasta el punto y coma y se lo come: en nombre queda Oliver.</aside>
-  <aside class="nota" data-beat="5">Otro getline hasta el siguiente punto y coma: los apellidos. Con getline, el nombre o los apellidos pueden llevar espacios.</aside>
-  <aside class="nota" data-beat="6">La nota se lee con >>, que convierte el texto 6.5 en un float. Pero deja el salto de línea sin leer.</aside>
-  <aside class="nota" data-beat="7">Por eso el último getline: se come el salto de línea, y basura queda vacía. Si no estuviera, el siguiente nombre empezaría por un salto de línea. Es lo que visteis en teoría sobre mezclar >> y getline.</aside>
-  <aside class="nota" data-beat="8">Con los tres datos se crea el registro: crearEstudiante junta nombre, apellidos y nota en un estudiante, e. Todavía está suelto, fuera del grupo, que iniciar dejó vacío.</aside>
-  <aside class="nota" data-beat="9">insertar lo mete en el grupo: va a la primera casilla libre y ocupadas sube de 0 a 1.</aside>
-  <aside class="nota" data-beat="10">Y el while vuelve a empezar: todo el cuerpo otra vez con la segunda línea. Claire entra en la siguiente casilla y ocupadas pasa a 2.</aside>
-  <aside class="nota" data-beat="11">Lo mismo con Liam: ocupadas, 3. Ya no quedan líneas, getline no puede leer y el while termina. Por eso cargarFichero se apoya en iniciar e insertar, las que acabamos de ver. Y usad los ficheros como os hemos enseñado en teoría, no de otras formas que encontréis por ahí.</aside>
 </section>
 
 <!-- 8 · El proyecto acta -->
@@ -448,11 +414,6 @@ bool insertar (Grupo &amp;g, Estudiante e);</pre>
     </div>
   </div>
 
-  <aside class="nota" data-beat="1">El proyecto se llama acta y está en el aula virtual. Tiene dos TAD: Estudiante, que es un estudiante suelto, y Grupo, que es el contenedor. Estudiante os lo damos hecho. De Grupo os damos hechas las operaciones básicas y las de ficheros; el resto lo implementáis vosotros.</aside>
-  <aside class="nota" data-beat="2">Estudiante: su .h, su .cpp y sus pruebas, todo hecho. Estas son sus operaciones, resumidas. Las vais a usar desde Grupo para llegar a los datos de cada casilla.</aside>
-  <aside class="nota" data-beat="3">En grupo.h está la especificación de cada operación: precondición, postcondición y complejidad. Leed bien la postcondición, que dice qué hay que devolver en cada caso. Aquí, por ejemplo, insertar no admite dos estudiantes con el mismo nombre y apellidos. En las que os damos hechas, la complejidad ya está puesta: aquí, O(n) sobre el número de estudiantes. En las que faltan pone TODO: cuando implementéis cada una, poned el tamaño del problema y el orden.</aside>
-  <aside class="nota" data-beat="4">En grupo.cpp, las que faltan tienen un TODO y un return provisional para que compile. Ese return hay que borrarlo. Ya están hechas las seis básicas que hemos visto, las dos de ficheros y mostrarGrupo, que os sirve para ver el contenido.</aside>
-  <aside class="nota" data-beat="5">Las pruebas de Grupo están todas hechas, y el main solo llama a las pruebas.</aside>
 </section>
 
 <!-- 9 · Plan de trabajo -->
@@ -535,12 +496,6 @@ unirGrupos</pre>
 
   <img class="pegatina" data-in="6" src="img/vamos.png" alt="Pegatina: C/C++ Come on!">
 
-  <aside class="nota" data-beat="1">El plan que os proponemos. Primero, leer: estudiante.h, grupo.h y las pruebas. Las pruebas dicen qué casos límite se van a comprobar; por ejemplo, las de insertar.</aside>
-  <aside class="nota" data-beat="2">Después, revisad lo básico, que os damos hecho y acabamos de ver: iniciar, cuantos, estaVacio, estaLleno, buscar e insertar. Leed el código con sus pruebas y ejecutadlas. Fijaos en buscar: el resto de operaciones que os faltan recorren el vector de la misma forma.</aside>
-  <aside class="nota" data-beat="3">Con eso, revisad cargarFichero y volcarFichero, que están hechas: volcar pasa el grupo al fichero y cargar lo trae de vuelta, apoyándose en iniciar e insertar. Ejecutad sus pruebas: vuelcan un grupo, lo cargan en otro y comprueban que coinciden.</aside>
-  <aside class="nota" data-beat="4">Y luego, el resto, de una en una: implementáis una, ejecutáis sus pruebas y no pasáis a la siguiente hasta que no den errores. Hacer pequeños main de prueba propios también ayuda: crear un grupo con vuestros datos, volcarlo y abrir el fichero para ver cómo queda. Leed bien la postcondición de cada una, que dice qué se devuelve en cada caso, y rellenad su complejidad en grupo.h.
-  <aside class="nota" data-beat="5">Lo normal es no acabar lo anterior hoy. Pero si alguien acaba, en el guion tiene operaciones nuevas para practicar: actualizar notas desde un fichero tras la revisión, volcar solo los aprobados, ordenar por apellidos, el acta completa ordenada con la media, y unir dos grupos sin repetir a nadie. Para cada una, como siempre: especificación en grupo.h, código en grupo.cpp y pruebas. Y una pregunta de diseño: hasta ahora todos se han presentado; ¿qué cambiaríais para guardar también a los no presentados?</aside>
-  <aside class="nota" data-beat="6">Y a trabajar. ¡Vamos!</aside>
 </section>
 
 <!-- 10 · Si te sobra tiempo -->
@@ -556,8 +511,6 @@ unirGrupos</pre>
   </ul>
   <p class="aviso-amp" data-in="2">Cada una: especificación en <span class="mono">grupo.h</span>, código en <span class="mono">grupo.cpp</span> y pruebas en <span class="mono">pruebasGrupo</span></p>
 
-  <aside class="nota" data-beat="1">Lo normal es no acabar lo anterior hoy. Pero si alguien acaba, en el guion tiene operaciones nuevas para practicar. Todas trabajan con el grupo y varias con ficheros.</aside>
-  <aside class="nota" data-beat="2">Y una pregunta de diseño: hasta ahora todos se han presentado. ¿Qué cambiaríais para guardar también a los no presentados? Para cada operación nueva, como siempre: especificación, implementación y pruebas.</aside>
 </section>
 
   <div id="progreso"></div>

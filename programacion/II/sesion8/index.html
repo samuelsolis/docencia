@@ -22,7 +22,6 @@
     <p>Programación · Sesión 8</p>
     <p>Ingeniería Informática · Escuela Politécnica · Universidad de Extremadura</p>
   </div>
-  <aside class="nota" data-beat="1">La sesión 7 era trabajo en casa, así que empezamos repasando lo básico de vectores, en C/C++, que es el lenguaje que usamos. Unos 10-15 minutos; luego vemos la práctica 8.</aside>
 </section>
 
 <!-- 2 · Qué es un vector -->
@@ -48,12 +47,6 @@
   <p class="bajo" style="--i:9" data-in="6">última</p>
   <p class="bajo mal" style="--i:10" data-in="6"><span class="mono">v[10]</span>no existe</p>
 
-  <aside class="nota" data-beat="1">Lo que ya conocen: una variable de tipo simple es una caja con un valor.</aside>
-  <aside class="nota" data-beat="2">Si necesitamos las notas de 10 estudiantes: ¿10 variables sueltas? Con 1000 sería inviable, y no podríamos recorrerlas con un bucle.</aside>
-  <aside class="nota" data-beat="3">Las agrupamos. Un vector es una estructura de datos que agrupa una colección de elementos, todos del mismo tipo, bajo un único nombre.</aside>
-  <aside class="nota" data-beat="4">Este es el vector de ejemplo del guion: v, 10 elementos de tipo int. Cada caja guarda un int.</aside>
-  <aside class="nota" data-beat="5">Para acceder a un elemento indicamos su posición: v[0], v[1], v[2]…</aside>
-  <aside class="nota" data-beat="6">El primer elemento siempre ocupa la posición 0. Con 10 elementos, el último es v[9]. v[10] no existe: es el error típico, y normalmente el compilador no avisa.</aside>
 </section>
 
 <!-- 3 · Definición -->
@@ -81,10 +74,6 @@
 
   <div class="llave" data-out="3">MAX = 10 celdas</div>
 
-  <aside class="nota" data-beat="1">El tamaño va en una constante. Si mañana son 5 estudiantes, se cambia en un solo sitio. Así está en lib_vector.h.</aside>
-  <aside class="nota" data-beat="2">typedef define un tipo nuevo. Se lee: TipoVector es un vector de MAX celdas de tipo int.</aside>
-  <aside class="nota" data-beat="3">Importante: esto no crea ninguna variable. Es el molde; todavía no hay ningún vector.</aside>
-  <aside class="nota" data-beat="4">Con el molde definimos las variables que queramos, y también parámetros. Son tres vectores distintos con la misma estructura. Recién definidos no sabemos qué contienen: por eso las interrogaciones.</aside>
 </section>
 
 <!-- 4 · Acceso -->
@@ -115,11 +104,6 @@ i = 4;  cout &lt;&lt; v[i] &lt;&lt; endl;
   </div>
   <div class="puntero" style="--i:4; top:700px" data-in="5">i = 4</div>
 
-  <aside class="nota" data-beat="1">Con cada celda podemos hacer lo mismo que con un int. Asignar: v[0] pasa de 5 a 7.</aside>
-  <aside class="nota" data-beat="2">Leer de teclado: el usuario escribe 12 y se guarda en v[3].</aside>
-  <aside class="nota" data-beat="3">Escribir por pantalla: sale el valor de v[7], un 50.</aside>
-  <aside class="nota" data-beat="4">Usar celdas en una condición: la primera parte es falsa, así que el if no se cumple.</aside>
-  <aside class="nota" data-beat="5">Y lo más importante: el índice puede ser una variable. v[i] con i = 4 es v[4]. Eso es lo que nos permite recorrer un vector con un bucle.</aside>
 </section>
 
 <!-- 5 · Lo que no se puede -->
@@ -147,10 +131,6 @@ i = 4;  cout &lt;&lt; v[i] &lt;&lt; endl;
     <tr><td>if ( v == w )</td><td><span class="aviso">Compila, pero compara direcciones</span><small>distintos, aunque el contenido sea igual</small></td><td data-in="4">sonIguales(v, w)</td></tr>
   </table>
 
-  <aside class="nota" data-beat="1">Tentación: copiar un vector en otro con una asignación. No compila; este es el mensaje real de g++.</aside>
-  <aside class="nota" data-beat="2">Con un int funciona porque es un dato simple. Un vector es una estructura: no hay asignación del vector completo.</aside>
-  <aside class="nota" data-beat="3">El guion dice que ninguna es correcta, y es así. Pero hay un matiz: las dos últimas compilan, y no hacen lo que parece. Comprobado con g++ 9.4 y las opciones por defecto, sin ningún aviso: cout imprime la dirección de memoria, y v == w dio «distintos» con dos vectores de idéntico contenido. Es peor que un error de compilación, porque no os enteráis.</aside>
-  <aside class="nota" data-beat="4">La solución: operar celda a celda, dentro de módulos que se comportan como esas operaciones. Ya los tenéis en lib_vector. Ojo con el orden en copiar: copia el primero en el segundo, así que v = w sería copiar(w, v). rellenar es una de las operaciones de hoy.</aside>
 </section>
 
 <!-- 6 · Memoria -->
@@ -175,9 +155,6 @@ i = 4;  cout &lt;&lt; v[i] &lt;&lt; endl;
   </div>
   <p class="mem-fin" data-in="3">C++ no comprueba los límites: va a esa dirección, haya lo que haya</p>
 
-  <aside class="nota" data-beat="1">Esa dirección es la que nos imprimía cout &lt;&lt; v: un vector es, en el fondo, la dirección de su primera celda. A partir de ahí hay MAX elementos seguidos en memoria, cada uno de sizeof(tipo) bytes. Con int son 4 bytes aquí, así que 40 en total.</aside>
-  <aside class="nota" data-beat="2">Por eso se empieza en 0: el índice es un desplazamiento. v[5] no busca nada: va a la dirección de v y avanza 5 veces el tamaño del tipo, 20 bytes. Es una cuenta, y por eso acceder a cualquier celda cuesta lo mismo.</aside>
-  <aside class="nota" data-beat="3">v[10] hace la misma cuenta y cae 40 bytes después, justo tras la última celda. Nadie lo comprueba. No es un error definido: es comportamiento indefinido. Puede no pasar nada visible y machacar otra variable, abortar, o dar un segmentation fault si cae en memoria no accesible. Probado con g++ en un main con v[10] = 99: el programa siguió y, al terminar, abortó con «stack smashing detected». Que no falle no significa que esté bien. Típico: i &lt;= MAX en el for.</aside>
 </section>
 
 <!-- 7 · iniciarAleatorio -->
@@ -201,8 +178,6 @@ void iniciarAleatorio ( TipoVector &v, int maxValor ) {
   <div class="llamada" style="top:880px">iniciarAleatorio(v, 9);</div>
   <p class="ilustrativo" data-in="2">Valores de ejemplo</p>
 
-  <aside class="nota" data-beat="1">Este módulo ya lo tenéis hecho en lib_vector.cpp. Es el esquema de casi todo lo de hoy: un for con i desde 0 hasta MAX-1, y en el cuerpo se trabaja con v[i]. El parámetro va por referencia, con &, porque el módulo modifica el vector.</aside>
-  <aside class="nota" data-beat="2">Animación: i recorre las posiciones y cada celda recibe un valor en [0, 9], que es lo que da rand() % 10. Fijaos en el final: cuando i llega a 10, i &lt; MAX es falso y el bucle acaba, sin tocar v[10]. Se usa sobre todo para agilizar las pruebas.</aside>
 </section>
 
 <!-- 8 · sumarVectores -->
@@ -229,9 +204,6 @@ void sumarVectores ( TipoVector v, TipoVector w, TipoVector &suma ) {
   <p class="cierre" data-in="3">Un solo índice i recorre los tres vectores</p>
   <p class="ilustrativo">Valores de ejemplo</p>
 
-  <aside class="nota" data-beat="1">v es el vector que acabamos de iniciar; w, el de antes. suma aún no tiene valores. También está hecho en lib_vector.cpp. Solo suma lleva &, porque es el único que se modifica.</aside>
-  <aside class="nota" data-beat="2">Animación: en cada vuelta se suman v[i] y w[i], y el resultado va a suma[i]. Las celdas de la misma posición se tratan juntas.</aside>
-  <aside class="nota" data-beat="3">Idea para quedarse: con vectores del mismo tamaño, un único índice sirve para todos. Esto os sirve hoy para productoEscalar y dueloDeVectores. Y con esto pasamos a la práctica 8.</aside>
 </section>
 
 <!-- 9 · Plan de hoy -->
@@ -247,9 +219,6 @@ void sumarVectores ( TipoVector v, TipoVector w, TipoVector &suma ) {
       <p>Implementar un pequeño programa que use esos módulos</p>
     </div>
   </div>
-  <aside class="nota" data-beat="1">Pasamos a la práctica 8. Quien no hiciera la sesión 7, que la haga y, en cuanto acabe, se ponga con esta. De todas formas, el proyecto de hoy, vectorDeEnterosAmpl.zip, ya trae esas funciones hechas.</aside>
-  <aside class="nota" data-beat="2">Parte 1: el ejercicio 1. Ampliar la librería con operaciones nuevas. Ahora lo hacéis todo vosotros: cabecera, implementación y pruebas.</aside>
-  <aside class="nota" data-beat="3">Parte 2: el ejercicio 2. Un programa en el main que use la librería. Cuando queden unos 25 minutos, pasad a la parte 2 aunque no hayáis acabado la 1, y terminad el resto en casa.</aside>
 </section>
 
 <!-- 10 · Parte 1 -->
@@ -355,13 +324,6 @@ sumarVectores: fin del módulo de pruebas</div>
     </div>
   </div>
 
-  <aside class="nota" data-beat="1">Estas son las 14 operaciones del guion. No hace falta acabarlas todas hoy. Las especificaciones están en el guion; empezad por las sencillas.</aside>
-  <aside class="nota" data-beat="2">Para cada función, siempre los mismos pasos. Lo vemos con sumarVectores, que ya está en el proyecto: podéis abrirla y fijaros. Paso 1: la cabecera en el .h, con precondición, postcondición y complejidad.</aside>
-  <aside class="nota" data-beat="3">Paso 2: el módulo en el .cpp, con su implementación. Recordad indicar el rol de las variables, como ese comentario de la i.</aside>
-  <aside class="nota" data-beat="4">Paso 3: la cabecera de la prueba en lib_test_vector.h, describiendo qué se va a probar. Es donde se diseña el juego de pruebas: al menos 3 pruebas por operación. Pensad en los casos que pueden fallar: primera y última posición, valor que no está, valores repetidos.</aside>
-  <aside class="nota" data-beat="5">Paso 4: implementar las pruebas. La mayoría pueden ser supervisadas: se inicia el vector, se muestra, se ejecuta la función y se muestra el resultado. También podéis poner valores directamente en el vector cuando la operación lo pida.</aside>
-  <aside class="nota" data-beat="6">Paso 5: añadir la llamada en todasLasPruebas. Si se olvida, la prueba existe pero nunca se ejecuta.</aside>
-  <aside class="nota" data-beat="7">Paso 6: ejecutar el proyecto y comprobar el resultado. Esta es la salida real de esta prueba; en una supervisada, quien comprueba sois vosotros. Si se puede, enseñar aquí los pasos sobre el proyecto en Eclipse.</aside>
 </section>
 
 <!-- 11 · Parte 2 -->
@@ -390,9 +352,6 @@ iniciarAleatorio ( notas, 10 );
 
   <p class="extra" data-in="3">Si falta algo, se crea en <span class="mono">lib_vector</span>, con los mismos 6 pasos: <span class="mono">mediaSuspensos</span>, <span class="mono">mediaAprobados</span></p>
 
-  <aside class="nota" data-beat="1">El programa va en el main de vectorDeEnteros.cpp. El vector representa las notas de 10 estudiantes. Cuando las pruebas pasen, podéis comentar la llamada a todasLasPruebas en el main.</aside>
-  <aside class="nota" data-beat="2">Esto es lo que debe mostrar, según las especificaciones del guion, usando los módulos de la librería. Casi todo está ya hecho en la sesión anterior.</aside>
-  <aside class="nota" data-beat="3">Las dos medias no están en la librería: podéis crear módulos nuevos, con los mismos pasos que en la parte 1. Al final el guion plantea dos preguntas: qué cambia si son 5 estudiantes y qué cambia si las notas son números reales. Ahí se ve la utilidad de MAX y del typedef. Y ahora, a trabajar.</aside>
 </section>
 
   <div id="progreso"></div>

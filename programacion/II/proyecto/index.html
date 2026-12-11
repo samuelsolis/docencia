@@ -22,7 +22,6 @@
     <p>Programación · Actividad recuperable 3</p>
     <p>Escuela Politécnica · Universidad de Extremadura</p>
   </div>
-  <aside class="nota" data-beat="1">Os presento la tercera actividad del bloque de actividades recuperables: un proyecto completo, que diseñáis vosotros desde cero. Vale el 70 % del bloque. En unos minutos os cuento qué hace el programa, cómo funciona el método D'Hondt, qué ficheros lee y escribe, y qué normas hay que cumplir. Todo está en el enunciado del aula virtual.</aside>
 </section>
 
 <!-- 2 · Qué hace el programa -->
@@ -52,9 +51,6 @@
     <p data-in="2">El <b>escrutinio</b>: totales y porcentajes</p>
     <p data-in="3">El <b>reparto de escaños</b> con D'Hondt</p>
   </div>
-  <aside class="nota" data-beat="1">El programa lee un único fichero, escrutinio.txt, con el recuento de cada mesa electoral: en cada línea, una mesa, un partido y sus votos. Arriba van tres datos generales que veremos luego.</aside>
-  <aside class="nota" data-beat="2">Con eso hace el escrutinio: suma los votos de cada partido en todas las mesas, los blancos y los nulos, y escribe resumen.txt con los totales, la participación y la lista de partidos ordenada por votos.</aside>
-  <aside class="nota" data-beat="3">Y después reparte los escaños con el método D'Hondt, el de la ley electoral española, y lo escribe en reparto.txt. Los nombres de los tres ficheros son exactamente estos, y escrutinio.txt va en la carpeta raíz del proyecto.</aside>
 </section>
 
 <!-- 3 · Método D'Hondt -->
@@ -69,13 +65,6 @@
       <tr><td>C</td><td>130</td><td data-in="2" data-on="7:apagado">130.00</td><td data-in="2" data-on="7:apagado" style="transition-delay:.15s">65.00</td><td data-in="2" data-on="7:apagado" style="transition-delay:.3s">43.33</td><td data-in="2" data-on="7:apagado" style="transition-delay:.45s">32.50</td><td class="esc" data-in="7">0</td></tr>
     </table>
   </div>
-  <aside class="nota" data-beat="1">El ejemplo del enunciado: tres partidos que ya han superado la barrera electoral, con 420, 350 y 130 votos, y 4 escaños que repartir.</aside>
-  <aside class="nota" data-beat="2">Se dividen los votos de cada partido entre 1, 2, 3… hasta N, el número de escaños. Así sale esta tabla de cocientes.</aside>
-  <aside class="nota" data-beat="3">Ahora se cogen los N cocientes más altos. El primero, 420: un escaño para A.</aside>
-  <aside class="nota" data-beat="4">El segundo, 350: un escaño para B.</aside>
-  <aside class="nota" data-beat="5">El tercero es 210, que es A dividido entre 2: A se lleva otro.</aside>
-  <aside class="nota" data-beat="6">Y el cuarto, 175, B entre 2. Ya están los cuatro.</aside>
-  <aside class="nota" data-beat="7">Resultado: A dos escaños, B dos y C ninguno, aunque haya superado la barrera. El resto de la tabla no se usa.</aside>
 </section>
 
 <!-- 4 · Sin la tabla -->
@@ -104,11 +93,6 @@
     </div>
   </div>
   <p class="ilustrativo">Formato del fichero simplificado; el real, más adelante</p>
-  <aside class="nota" data-beat="1">La tabla es la forma más fácil de verlo, pero no hace falta construirla. Se reparte escaño a escaño: en cada paso se calcula el cociente de cada partido, votos entre escaños que ya tiene más uno, y el mayor se lleva el escaño. Al principio nadie tiene escaños, así que gana el más votado: A, 420.</aside>
-  <aside class="nota" data-beat="2">A ya tiene un escaño: su cociente pasa a ser 420 entre 2, 210. Ahora el mayor es B, con 350.</aside>
-  <aside class="nota" data-beat="3">B tiene un escaño, su cociente baja a 175. El mayor vuelve a ser A, con 210.</aside>
-  <aside class="nota" data-beat="4">A llega a dos escaños y baja a 140. El mayor es B, 175.</aside>
-  <aside class="nota" data-beat="5">Cuarto escaño para B y se acaba, porque ya se han repartido los cuatro. El resultado es el mismo que con la tabla, y a la derecha tenéis lo que acaba en reparto.txt: qué partido gana cada escaño y con qué cociente. Fijaos en que en cada paso el partido que gana es el de mayor cociente, y eso hay que buscarlo.</aside>
 </section>
 
 <!-- 5 · Fichero de entrada -->
@@ -147,9 +131,6 @@
       <p>El fichero no tiene errores</p>
     </div>
   </div>
-  <aside class="nota" data-beat="1">Las tres primeras líneas son generales: los escaños que se reparten, la barrera electoral en porcentaje y las personas del censo.</aside>
-  <aside class="nota" data-beat="2">Después, hasta el final del fichero, una línea por mesa y partido, separada por punto y coma. El mismo partido sale en muchas mesas y sin orden, y no sabéis de antemano cuántos partidos hay: entre 1 y 20. Así que al leer hay que buscar si el partido ya está; si está, se le suman los votos y, si no, se añade.</aside>
-  <aside class="nota" data-beat="3">BLANCOS y NULOS son palabras reservadas: no son partidos, se acumulan aparte. Podéis suponer que el fichero sigue siempre este formato y no trae errores.</aside>
 </section>
 
 <!-- 6 · resumen.txt -->
@@ -191,9 +172,6 @@
       <pre class="codigo panel">salida &lt;&lt; fixed &lt;&lt; setprecision(2);</pre>
     </div>
   </div>
-  <aside class="nota" data-beat="1">Primer fichero de salida. Arriba, los datos globales. Ojo con la diferencia entre emitidos y válidos: los emitidos son todos los votos, y los válidos quitan los nulos, pero los blancos sí cuentan. La participación es emitidos entre electores.</aside>
-  <aside class="nota" data-beat="2">La barrera: el porcentaje leído del fichero, y cuántos votos supone sobre los válidos, redondeado hacia arriba con ceil. Aquí, 3 % de 994 son 29,82, o sea 30 votos.</aside>
-  <aside class="nota" data-beat="3">Y la lista de todos los partidos con votos, ordenada de más a menos votos, con su porcentaje sobre los válidos. Para los dos decimales, fixed y setprecision(2) de iomanip, una sola vez sobre el flujo de salida. Fijaos en que PCCC tiene justo 30 votos, el 3,02 %: entra por los pelos.</aside>
 </section>
 
 <!-- 7 · reparto.txt -->
@@ -228,8 +206,6 @@
       <p>De más a menos votos</p>
     </div>
   </div>
-  <aside class="nota" data-beat="1">Segundo fichero. Antes del reparto se filtran los partidos: solo entran los que tienen un porcentaje mayor o igual que la barrera. Luego, el reparto que acabamos de ver, escaño a escaño. Son los mismos números del ejemplo, ahora con siglas: PBBB es el A y PEEE el B.</aside>
-  <aside class="nota" data-beat="2">Y la composición final: todos los partidos que superaron la barrera, ordenados por votos, con sus escaños, aunque sean cero. En este ejemplo los cinco superan el 3 %.</aside>
 </section>
 
 <!-- 8 · Normas -->
@@ -242,11 +218,6 @@
     <li data-in="4"><b>4</b><strong>Dos TAD como mínimo</strong><span><span class="mono">Partido</span> y <span class="mono">Escrutinio</span>, cada uno con su .h y su .cpp. Sus campos no se tocan desde fuera</span></li>
     <li data-in="5"><b>5</b><strong>Especificación y pruebas</strong><span>PRE, POST y COMPL con el tamaño del problema. Pruebas de cada TAD, casos normales y frontera</span></li>
   </ol>
-  <aside class="nota" data-beat="1">Estas normas, si no se cumplen, bajan la nota directamente. La primera: solo programación estructurada con lo que hemos visto. Nada de clases, punteros, new ni vector o string de la STL más allá de lo usado en clase. Y los ficheros, como en teoría.</aside>
-  <aside class="nota" data-beat="2">Sin variables globales: todo se pasa por parámetros. Las constantes globales sí.</aside>
-  <aside class="nota" data-beat="3">Cada función, como mucho un return y en la última línea. Y sin break fuera de un switch, ni continue, ni goto. Los bucles se cortan con su condición.</aside>
-  <aside class="nota" data-beat="4">Al menos dos TAD: uno para un partido y otro para el escrutinio completo, cada uno en su .h y su .cpp. Y desde fuera de su .cpp nunca se accede a los campos: siempre a través de sus operaciones.</aside>
-  <aside class="nota" data-beat="5">En el .h, cada operación con su precondición, su postcondición y su complejidad, diciendo cuál es el tamaño del problema. Y cada TAD con su biblioteca de pruebas, pruebas…h y pruebas….cpp, con el diseño de cada caso documentado en el .h, como en las prácticas.</aside>
 </section>
 
 <!-- 9 · Hitos -->
@@ -263,10 +234,6 @@
     <li data-on="3-3:activo"><b>Revisar normas y escribir la memoria</b><span class="mono">PDF o DOC</span></li>
   </ol>
   <p class="aviso-pasos" data-in="4">No pases al siguiente hasta que compile y pasen tus pruebas</p>
-  <aside class="nota" data-beat="1">El enunciado propone ocho hitos; es una guía, la podéis adaptar. Los tres primeros son en memoria: diseñar los dos TAD con su especificación, implementar Partido con sus pruebas y luego Escrutinio, que guarda los partidos con su contador y los datos generales.</aside>
-  <aside class="nota" data-beat="2">Después los ficheros: cargar escrutinio.txt, ordenar y escribir el resumen, y filtrar por la barrera, repartir y escribir el reparto. Para el reparto se piden al menos cuatro casos de prueba: partidos justo en el límite de la barrera, partidos que la superan pero se quedan sin escaño, y el reparto completo.</aside>
-  <aside class="nota" data-beat="3">Por último, el main que lo une todo, probado con varios ficheros, y repasar las normas y escribir la memoria.</aside>
-  <aside class="nota" data-beat="4">Y lo importante: no paséis al siguiente hito hasta que el anterior compile y pase sus pruebas.</aside>
 </section>
 
 <!-- 10 · Entrega -->
@@ -284,9 +251,6 @@
     <div data-in="2"><h3>Prueba individual</h3><p>En la última sesión de laboratorio, oral o escrita: preguntas o una modificación. Si no se supera, un 0</p></div>
     <div class="alerta" data-in="3"><h3>Sin IA para el código</h3><p>Ni para generarlo ni para depurarlo. Copiar o dejar el proyecto: 0 en la asignatura para todos</p></div>
   </div>
-  <aside class="nota" data-beat="1">Se entrega un único zip con vuestros nombres, con la memoria y el proyecto comprimido. La memoria lleva portada con autores, grupo y profesorado, y cuatro apartados: introducción, análisis y diseño de cada TAD, planificación con las horas de cada uno, y conclusiones. Se puede hacer en pareja o solo; en pareja, los dos subís exactamente lo mismo.</aside>
-  <aside class="nota" data-beat="2">Entregar a tiempo es imprescindible, pero la nota depende de la prueba individual en la última sesión de laboratorio, aunque lo hayáis hecho en pareja: preguntas sobre vuestro código o una modificación. Si no la superáis, la actividad es un 0. Por eso cada uno tiene que conocer todo el proyecto.</aside>
-  <aside class="nota" data-beat="3">Y dos avisos serios. No se permite IA generativa para escribir ni depurar código; solo para revisar la ortografía de la memoria. Y hay software de detección de copias: ver el programa de otro es copiar, y dejar el tuyo también. Todos los implicados, un 0 en la asignatura. Dudas, al foro de la asignatura.</aside>
 </section>
 
   <div id="progreso"></div>

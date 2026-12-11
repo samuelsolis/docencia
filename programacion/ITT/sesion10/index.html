@@ -22,7 +22,6 @@
     <p>Programación · Sesión 10</p>
     <p>Grado en Ingeniería de Tecnologías de Telecomunicación<br>Escuela Politécnica · Universidad de Extremadura</p>
   </div>
-  <aside class="nota" data-beat="1">Hoy, un juego con ventana: Binary. Lo nuevo es el entorno gráfico; el vector es lo de siempre. Unos 20 minutos de explicación y a trabajar.</aside>
 </section>
 
 <!-- 2 · El juego -->
@@ -38,9 +37,6 @@
     <p class="pie-captura" data-in="2" data-out="3">La ayuda muestra el peso de cada bit y el número formado</p>
     <p class="pie-captura" data-in="3">Al acertar, se acaba la partida</p>
   </div>
-  <aside class="nota" data-beat="1">Capturas reales del juego, con TAM = 6. Sale un número en decimal, aquí el 45, y hay que formarlo en binario cambiando los bits con el ratón o con las flechas y Enter. Lo primero que vais a hacer es probar el ejecutable que os damos, para ver cómo funciona.</aside>
-  <aside class="nota" data-beat="2">Con el botón de ayuda se ven los pesos de cada bit, 32, 16, 8, 4, 2, 1, y el número que llevamos formado: con el primer y el tercer bit a 1 llevamos 40.</aside>
-  <aside class="nota" data-beat="3">Cuando el número formado coincide con el objetivo, se acaba. Esc abandona la partida.</aside>
 </section>
 
 <!-- 3 · Recordatorio: binario a decimal -->
@@ -57,13 +53,6 @@
     <div class="fila ej" data-in="6"><span class="et"></span><span class="b1">1</span><span class="b1">1</span><span class="b1">1</span><span class="b1">1</span><span class="b1">1</span><span class="b0">0</span><span class="b1">1</span><span class="b0">0</span><span class="b0">0</span><span class="b0">0</span><span class="exp">2<sup>9</sup> + 2<sup>8</sup> + 2<sup>7</sup> + 2<sup>6</sup> + 2<sup>5</sup> + 2<sup>3</sup> = <b>1000</b></span></div>
   </div>
   <p class="bin-fin" data-in="7">El juego compara ese valor con el número propuesto: si coinciden, has acertado</p>
-  <aside class="nota" data-beat="1">Recordatorio rápido, porque el juego va de esto. Para pasar de binario a decimal, cada bit se multiplica por 2 elevado a su posición y se suma todo. La posición se cuenta desde la derecha y empezando en 0: la posición 0 vale 2 elevado a 0, que es 1; la 1 vale 2; la 2 vale 4; cada una el doble que la anterior. Los ceros no aportan nada, así que basta con sumar las potencias donde hay un 1.</aside>
-  <aside class="nota" data-beat="2">El 10: un 1 en la posición 1. 2 elevado a 1 es 2.</aside>
-  <aside class="nota" data-beat="3">El 101: unos en las posiciones 2 y 0. 2 elevado a 2 más 2 elevado a 0: 4 + 1 = 5.</aside>
-  <aside class="nota" data-beat="4">El 10001: unos en las posiciones 4 y 0. 16 + 1 = 17. Los ceros del medio no suman, pero ocupan su sitio: por eso el primer 1 está en la posición 4.</aside>
-  <aside class="nota" data-beat="5">El 101101: 2 a la 5, más 2 a la 3, más 2 a la 2, más 2 a la 0. 32 + 8 + 4 + 1 = 45. Es el número de la partida que habéis visto, con 6 bits.</aside>
-  <aside class="nota" data-beat="6">Uno más grande, con 10 bits: 1111101000. 512 + 256 + 128 + 64 + 32 + 8 = 1000. El método es el mismo, solo hay más potencias que sumar.</aside>
-  <aside class="nota" data-beat="7">Y esto es justo lo que hace el juego: en el vector tenéis unos y ceros, se calcula su valor en decimal y se compara con el número propuesto. Si los bits del jugador valen 45 y el propuesto era 45, ha acertado. Ese cálculo lo vais a programar vosotros; lo vemos con el vector más adelante.</aside>
 </section>
 
 <!-- 3 · Repaso: bibliotecas -->
@@ -101,10 +90,6 @@ iniciarVector ( v );
 
   <p class="rotulo fin" data-in="4">Se usa con lo que dice el .h: nombre, parámetros, PRE y POST</p>
 
-  <aside class="nota" data-beat="1">Repaso rápido, porque hoy hay tres bibliotecas. Cada biblioteca son dos ficheros. El .h dice qué hace: constantes, tipos y cabeceras de las operaciones con su PRE y su POST. En el .h nunca se implementa nada. El .cpp dice cómo lo hace: la implementación.</aside>
-  <aside class="nota" data-beat="2">Quien quiere usar la biblioteca incluye su .h, con comillas porque es nuestra. Con eso el compilador conoce los nombres y los parámetros.</aside>
-  <aside class="nota" data-beat="3">El .cpp nunca se incluye. Eclipse compila todos los .cpp del proyecto por separado y luego los junta. Y para usar la biblioteca tampoco hace falta leerlo: hoy, con entorno.cpp, no lo vais a leer.</aside>
-  <aside class="nota" data-beat="4">Y se usa llamando a sus operaciones, como si fueran nuestras. Todo lo que necesitáis saber está en el .h.</aside>
 </section>
 
 <!-- 4 · Las piezas del proyecto -->
@@ -146,10 +131,6 @@ iniciarVector ( v );
 
   <p class="rotulo" style="left:830px; top:880px; width:980px" data-in="4">binary.cpp junta las dos: el número y la ventana</p>
 
-  <aside class="nota" data-beat="1">Seguimos el orden del guion. Primero la biblioteca vector: guarda el número en binario y sabe operar con él. Es la que vais a completar.</aside>
-  <aside class="nota" data-beat="2">Al lado, sus pruebas, en otra biblioteca. Cualquier tipo nuevo que hagáis seguirá esta estructura: una biblioteca para el tipo y sus operaciones, y otra para sus pruebas.</aside>
-  <aside class="nota" data-beat="3">Luego el entorno: la ventana, el dibujo, el ratón y el teclado. Por debajo usa Allegro, que está instalada en el laboratorio y en la máquina virtual; en Windows puede dar problemas, así que mejor trabajar aquí o en la máquina virtual.</aside>
-  <aside class="nota" data-beat="4">Y binary.cpp, con las reglas del juego, que incluye las dos. Esto es lo más importante de hoy: el vector no sabe nada de la ventana y el entorno no sabe nada de binario. binary.cpp las junta.</aside>
 </section>
 
 <!-- 5 · La biblioteca vector -->
@@ -171,8 +152,6 @@ iniciarVector ( v );
     <tr><td>esCorrectoElNumero</td><td>dice si el vector vale un número dado</td></tr>
   </table>
 
-  <aside class="nota" data-beat="1">El tipo TVector es un vector de TAM enteros, y cada casilla guarda un bit, 0 o 1. Ojo con el orden: el bit más significativo está en la posición 0 y el menos significativo en la última. Este es el 101101.</aside>
-  <aside class="nota" data-beat="2">Estas son las operaciones de vector.h. Todas, salvo una, son de una línea o un for sencillo. La que tiene algo de miga es calcularValorDeVector: pasar de binario a decimal.</aside>
 </section>
 
 <!-- 6 · De binario a decimal -->
@@ -189,10 +168,6 @@ iniciarVector ( v );
   <p class="suma" id="suma-dec" data-in="3"></p>
   <p class="rotulo fin" data-in="4">Esto es lo que tiene que calcular <span class="mono">calcularValorDeVector</span></p>
 
-  <aside class="nota" data-beat="1">Cada posición tiene un peso, que es una potencia de 2. Como el más significativo está en la posición 0, el peso de la posición pos es 2 elevado a TAM-1-pos: 32 para la 0, 1 para la última. Eso es lo que devuelve pesoDePosicion.</aside>
-  <aside class="nota" data-beat="2">Cada bit se multiplica por su peso. Los ceros no aportan nada; los unos aportan su peso.</aside>
-  <aside class="nota" data-beat="3">Animación: se recorre el vector acumulando bit × peso en una suma. 32 + 0 + 8 + 4 + 0 + 1 = 45, que era el objetivo de la partida.</aside>
-  <aside class="nota" data-beat="4">Eso es calcularValorDeVector: un recorrido con un acumulador, como los de la sesión pasada. Y como todo depende de TAM, con más o menos bits debe seguir funcionando. No os doy el código: es lo que tenéis que hacer.</aside>
 </section>
 
 <!-- 7 · La biblioteca entorno -->
@@ -231,10 +206,6 @@ iniciarVector ( v );
 
   <p class="rotulo fin" data-in="4">Leed entorno.h con atención. entorno.cpp no hace falta</p>
 
-  <aside class="nota" data-beat="1">El entorno se encarga de la ventana, del dibujo y de leer el ratón y el teclado. No sabe nada de las reglas del juego: es lo que dice el propio entorno.h.</aside>
-  <aside class="nota" data-beat="2">El programa le dice qué mostrar: qué valor tiene cada bit, qué bit está seleccionado, y cuándo dibujar y mostrar la pantalla. Dibujar y mostrar van separados: primero se dibuja todo y luego se muestra.</aside>
-  <aside class="nota" data-beat="3">Y en el otro sentido, el entorno le cuenta al programa qué ha hecho el jugador: entornoLeerEvento espera a que pase algo y lo devuelve.</aside>
-  <aside class="nota" data-beat="4">Hay más módulos: entornoIniciar y entornoTerminar para abrir y cerrar la ventana, entornoMensajeFin, y los de la ayuda. Leed entorno.h con atención: con las PRE y POST basta. La implementación, en entorno.cpp, usa Allegro y no hace falta mirarla.</aside>
 </section>
 
 <!-- 8 · Tipos enumerados -->
@@ -275,9 +246,6 @@ enum TipoEvento {
     <span class="mono">cout &lt;&lt; tipo;</span><span class="av">!</span><span>compila, pero escribe 2</span>
   </div>
 
-  <aside class="nota" data-beat="1">Esto es nuevo. Un tipo enumerado define un tipo con una lista de valores con nombre. TipoEvento son las cosas que puede hacer el jugador. Sirve para que el código se entienda: se escribe TIzquierda en lugar de un código numérico.</aside>
-  <aside class="nota" data-beat="2">Por dentro son enteros, numerados desde 0 en el orden en que se escriben. TIzquierda es un 2.</aside>
-  <aside class="nota" data-beat="3">Se usan para comparar y en un switch. Lo que no se puede es leerlos o escribirlos directamente: cin no compila, y cout sí compila pero escribe el número, no el nombre. Comprobado con g++ 9.4. Es como lo de cout con un vector: compila y no hace lo que esperáis.</aside>
 </section>
 
 <!-- 9 · El bucle del juego -->
@@ -323,10 +291,6 @@ void cambiarBit ( TVector &v, int pos ) {
 
   <div class="leyenda"><span class="v">■ biblioteca vector</span><span class="e">■ biblioteca entorno</span></div>
 
-  <aside class="nota" data-beat="1">Así se juntan las dos bibliotecas. El juego es un bucle que se repite hasta acabar. En cada vuelta, primero se pinta la pantalla. En verde, lo que es de vector; en azul, lo que es del entorno.</aside>
-  <aside class="nota" data-beat="2">Después se espera a que el jugador haga algo.</aside>
-  <aside class="nota" data-beat="3">Y según lo que haya hecho, un switch sobre el tipo enumerado. El evento no se mira por dentro: se le pregunta al entorno con entornoTipoEvento, y si es un clic, en qué bit con entornoBitEvento. Al hacer clic se cambia el bit y se comprueba si ya es el número.</aside>
-  <aside class="nota" data-beat="4">cambiarBit es el mejor ejemplo de la relación entre las dos: cambia el bit en el vector, que es el dato, y en el entorno, que es lo que se ve. Si vuestro vector no funciona, el juego no funciona aunque la ventana sí. Revisad binary.cpp entero: hay que entender para qué sirve cada función y cada variable.</aside>
 </section>
 
 <!-- 10 · Ejercicio 1 -->
@@ -403,12 +367,6 @@ const int TAM = 6;
     </div>
   </div>
 
-  <aside class="nota" data-beat="1">Primero, probad el ejecutable que os damos para entender el juego. Está generado en la máquina virtual: en otros sistemas puede no funcionar.</aside>
-  <aside class="nota" data-beat="2">En vector.h solo falta escribir el tamaño del problema y la complejidad de cada operación.</aside>
-  <aside class="nota" data-beat="3">En vector.cpp está todo con // TODO. Casi todas son inmediatas; la difícil es calcularValorDeVector, lo que acabamos de ver. pesoDePosicion os puede ayudar.</aside>
-  <aside class="nota" data-beat="4">Ojo: el guion dice que el main llama a las pruebas, pero en el proyecto el main solo juega. Para ejecutar las pruebas, añadid el include de pruebasVector.h y la llamada a pruebasVector() al principio del main.</aside>
-  <aside class="nota" data-beat="5">Esta es la salida real del proyecto tal como se entrega: fallan todas. Cuando dejen de salir errores, la biblioteca está bien. Cuidado: las pruebas de calcularValorDeVector y esCorrectoElNumero están pensadas para 4 bits. Con TAM = 6, aunque el código esté bien, dicen que 1010 vale 40 en lugar de 10, porque con 6 bits es 101000. Comprobado con la versión del profesor: probad con TAM = 4.</aside>
-  <aside class="nota" data-beat="6">Con las operaciones bien hechas, el juego funciona sin tocar nada más. Probad a cambiar TAM: con más o menos bits debe seguir funcionando, hasta 8, que es lo que admite el entorno.</aside>
 </section>
 
 <!-- 11 · Ejercicio 2 -->
@@ -424,7 +382,6 @@ const int TAM = 6;
     <li><b>g)</b>¿Qué cambia si el bit menos significativo está en la posición 0?</li>
     <li><b>h)</b>¿Y en ternario (0, 1, 2), en octal (0-7) o en hexadecimal?</li>
   </ul>
-  <aside class="nota" data-beat="1">Con el ejercicio 1 terminado, haced algunas de estas. La a) ya viene hecha en esta versión del proyecto: el botón de ayuda muestra el número formado. Las g) y h) son para pensar: qué habría que cambiar en vector y qué en el resto.</aside>
 </section>
 
 <!-- 12 · Criba -->
@@ -437,10 +394,6 @@ const int TAM = 6;
     <li>El vector no guarda los números: guarda si cada posición está tachada o no</li>
     <li>Un módulo que aplica la criba, otro que dice si n es primo, y un main que los use</li>
   </ul>
-  <aside class="nota" data-beat="1">Para quien termine. Se ponen los números del 2 al límite, aquí 20.</aside>
-  <aside class="nota" data-beat="2">El primero sin tachar, el 2, es primo. Se tachan todos sus múltiplos, saltando de 2 en 2.</aside>
-  <aside class="nota" data-beat="3">El siguiente sin tachar, el 3, es primo. Se tachan sus múltiplos, de 3 en 3. Con 20 ya no hay más que tachar.</aside>
-  <aside class="nota" data-beat="4">Los que quedan sin tachar son los primos. En el ejercicio, hasta 10000. La clave está en el tipo: las casillas no guardan los números, guardan si la posición está tachada. Los detalles, en el guion.</aside>
 </section>
 
   <div id="progreso"></div>
